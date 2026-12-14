@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ôn Tập Trắc Nghiệm Triết Học Mác - Lênin (Câu 390 - 704)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+        /* Custom scrollbar for question grid */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .option-btn {
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-explanation {
+            animation: fadeInSlide 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-3xl mx-auto px-3 sm:px-5 pt-2.5 pb-2">
+            <!-- Row 1: Title & Quick Stats -->
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div class="truncate">
+                        <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Triết học Mác - Lênin</h1>
+                        <p class="text-[11px] text-slate-500 truncate">Ngân hàng 315 câu (Câu 390 – 704)</p>
+                    </div>
+                </div>
+
+                <!-- Score & Drawer Trigger -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-xl text-xs font-semibold">
+                        <span class="text-emerald-600 flex items-center gap-1" title="Số câu đúng">
+                            <i class="fa-solid fa-circle-check"></i> <span id="stat-correct">0</span>
+                        </span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-rose-600 flex items-center gap-1" title="Số câu sai">
+                            <i class="fa-solid fa-circle-xmark"></i> <span id="stat-wrong">0</span>
+                        </span>
+                    </div>
+                    <button id="btn-open-drawer" type="button" class="p-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 active:bg-indigo-200 font-medium text-xs flex items-center gap-1.5 transition" aria-label="Danh sách câu hỏi">
+                        <i class="fa-solid fa-table-cells"></i>
+                        <span class="hidden sm:inline">Bảng câu hỏi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Row 2: Lesson Filter Tabs & Search -->
+            <div class="flex flex-col sm:flex-row gap-2 pb-1">
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5" id="lesson-tabs">
+                    <button data-lesson="all" class="lesson-tab active px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-indigo-600 text-white shadow-xs transition">
+                        Tất cả (315)
+                    </button>
+                    <button data-lesson="4" class="lesson-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Bài 4 (140)
+                    </button>
+                    <button data-lesson="5" class="lesson-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Bài 5 (89)
+                    </button>
+                    <button data-lesson="6" class="lesson-tab px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Bài 6 (86)
+                    </button>
+                </div>
+
+                <!-- Search & Mode Controls -->
+                <div class="flex items-center gap-1.5 flex-1">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="search-input" type="text" placeholder="Tìm số câu (vd: 450) hoặc từ khóa..." class="w-full pl-7 pr-7 py-1.5 bg-slate-100 border border-transparent focus:border-indigo-400 focus:bg-white rounded-xl text-xs outline-none transition">
+                        <button id="btn-clear-search" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <button id="btn-shuffle" type="button" title="Xáo trộn thứ tự câu hỏi" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-medium shrink-0 flex items-center gap-1 transition">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span class="hidden md:inline">Trộn</span>
+                    </button>
+                    <button id="btn-retry-wrong" type="button" title="Chỉ làm lại các câu đã trả lời sai" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 text-xs font-medium shrink-0 flex items-center gap-1 transition">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Câu sai (<span id="wrong-count-badge">0</span>)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Overall Progress Bar -->
+            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mt-1.5">
+                <div id="progress-bar" class="bg-indigo-600 h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Quiz Workspace -->
+    <main id="quiz-container" class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 pt-4 pb-28">
+        <!-- Empty State (when search or filter has 0 results) -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-xs my-6">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-800 mb-1">Không tìm thấy câu hỏi phù hợp</h3>
+            <p id="empty-state-desc" class="text-xs text-slate-500 mb-4">Thử thay đổi từ khóa tìm kiếm hoặc chuyển về chế độ xem tất cả câu hỏi.</p>
+            <button id="btn-reset-filters" type="button" class="px-4 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-700 transition">
+                Xem tất cả 315 câu
+            </button>
+        </div>
+
+        <!-- Question Card -->
+        <div id="question-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-6">
+            <!-- Card Metadata Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span id="q-number-badge" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold tracking-wide">
+                        Câu 390
+                    </span>
+                    <span id="q-lesson-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-medium">
+                        Bài 4: Phép biện chứng duy vật
+                    </span>
+                </div>
+                <span id="q-position-text" class="text-xs font-semibold text-slate-400">
+                    1 / 315
+                </span>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5">
+                Đang tải dữ liệu câu hỏi...
+            </h2>
+
+            <!-- Options List -->
+            <div id="options-container" class="space-y-2.5">
+                <!-- Option buttons injected via JS -->
+            </div>
+
+            <!-- Detailed Explanation Box (Shown immediately after answering) -->
+            <div id="explanation-box" class="hidden mt-5 rounded-2xl border p-4 sm:p-5 animate-explanation">
+                <div class="flex items-start gap-3">
+                    <div id="exp-icon" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-base mt-0.5">
+                        <!-- Icon injected via JS -->
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                            <h3 id="exp-status-title" class="text-sm font-bold">
+                                <!-- Status text -->
+                            </h3>
+                            <span id="exp-correct-tag" class="text-xs font-bold px-2 py-0.5 rounded-md">
+                                <!-- Đáp án đúng: X -->
+                            </span>
+                        </div>
+                        <p id="exp-content" class="text-xs sm:text-sm leading-relaxed text-slate-700">
+                            <!-- Explanation details -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Swipe Hint -->
+        <p class="text-center text-[11px] text-slate-400 mt-3 select-none">
+            <i class="fa-solid fa-hand-pointer mr-1"></i> Mẹo: Chạm chọn đáp án để xem giải thích • Vuốt trái/phải để chuyển câu
+        </p>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar for Mobile Ergonomics -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 sm:py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2.5">
+            <button id="btn-prev" type="button" class="flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+                <span>Câu trước</span>
+            </button>
+
+            <button id="btn-open-drawer-bottom" type="button" class="py-3 px-3.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition shrink-0">
+                <i class="fa-solid fa-list-ol"></i>
+                <span id="bottom-counter">1/315</span>
+            </button>
+
+            <button id="btn-next" type="button" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-xs transition">
+                <span>Câu tiếp theo</span>
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Question Grid Modal / Drawer -->
+    <div id="question-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div id="drawer-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- Drawer Content -->
+        <div class="absolute inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[85vh]">
+            <!-- Drawer Header -->
+            <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Danh sách câu hỏi</h3>
+                    <p class="text-xs text-slate-500">Chạm vào số câu để chuyển nhanh</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-reset-progress" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold transition">
+                        <i class="fa-solid fa-trash-can mr-1"></i> Đặt lại tiến độ
+                    </button>
+                    <button id="btn-close-drawer" type="button" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-600">
+                <div class="flex items-center gap-3">
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Đúng (<span id="legend-correct">0</span>)</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Sai (<span id="legend-wrong">0</span>)</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-white border border-slate-300 inline-block"></span> Chưa làm (<span id="legend-unanswered">315</span>)</span>
+                </div>
+                <span class="text-indigo-600 font-semibold">Đang xem: viền xanh</span>
+            </div>
+
+            <!-- Grid of Numbers -->
+            <div id="drawer-grid" class="p-4 overflow-y-auto grid grid-cols-5 sm:grid-cols-8 gap-2">
+                <!-- Question buttons injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Toast / Modal (No native confirm/alert used) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-100">
+            <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mb-1">Xóa toàn bộ tiến độ làm bài?</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">Tất cả lịch sử chọn đáp án đúng/sai của 315 câu hỏi sẽ được đặt về trạng thái chưa làm.</p>
+            <div class="flex items-center gap-2">
+                <button id="btn-cancel-reset" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 transition">Hủy bỏ</button>
+                <button id="btn-confirm-reset" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-xs hover:bg-rose-700 transition">Xóa tiến độ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    /**
+     * DỮ LIỆU ĐẦY ĐỦ 315 CÂU HỎI TRIẾT HỌC MÁC - LÊNIN (CÂU 390 - CÂU 704)
+     * Được trích xuất 100% từ tài liệu PDF kèm bảng đáp án chuẩn xác.
+     * Cấu trúc mỗi phần tử: [id, lesson, question, [optA, optB, optC, optD], ans, customNote]
+     */
+    const RAW_QUESTIONS = [
+        // ================= BÀI 4: NỘI DUNG PHÉP BIỆN CHỨNG DUY VẬT (390 - 529) =================
+        [390, 4, "Đặc điểm chủ yếu của phép biện chứng trong triết học Hy Lạp là:", ["Tính chất duy tâm", "Tính chất duy vật, chưa triệt để", "Tính chất tự phát, ngây thơ, mộc mạc", "Tính chất khoa học"], "C", "Phép biện chứng thời cổ đại (tiêu biểu là triết học Hy Lạp cổ đại) mới chỉ dựa trên những quan sát trực tiếp, cảm tính nên mang tính chất tự phát, ngây thơ, mộc mạc, chưa có cơ sở khoa học thực nghiệm chứng minh."],
+        [391, 4, "Phép biện chứng nào cho rằng biện chứng ý niệm sinh ra biện chứng của sự vật:", ["Phép biện chứng thời cổ đại", "Phép biện chứng của các nhà tư tưởng xã hội dân chủ Nga", "Phép biện chứng duy vật", "Phép biện chứng duy tâm khách quan"], "D", "Phép biện chứng duy tâm khách quan (đỉnh cao là triết học Hêghen) coi 'Ý niệm tuyệt đối' là cái có trước, vận động biến đổi và sinh ra thế giới vật chất, nên biện chứng của ý niệm sinh ra biện chứng của sự vật."],
+        [392, 4, "Tại sao C. Mác nói phép biện chứng của Hêghen là phép biện chứng lộn đầu xuống đất:", ["Thừa nhận sự tồn tại khách quan của thế giới vật chất", "Thừa nhận tinh thần là sản phẩm của thế giới vật chất", "Thừa nhận sự tồn tại độc lập của tinh thần", "Thừa nhận tự nhiên, xã hội là sản phẩm của quá trình phát triển của tinh thần, ý niệm"], "D", "Hêghen đã đảo lộn mối quan hệ giữa vật chất và ý thức: coi tự nhiên và xã hội chỉ là 'sự tha hóa' của Ý niệm tuyệt đối. C. Mác đã cải tạo và đặt nó đứng vững trên lập trường duy vật."],
+        [393, 4, "Biện chứng chủ quan là:", ["Là biện chứng của tư duy tư biện, thuần túy", "Là biện chứng của ý thức", "Là biện chứng của thực tiễn xã hội", "Là biện chứng của lý luận"], "B", "Biện chứng chủ quan là sự phản ánh biện chứng khách quan vào trong đầu óc của con người, tức là biện chứng của tư duy, của ý thức."],
+        [394, 4, "Biện chứng tự phát là:", ["Là biện chứng của bản thân thế giới khách quan", "Là biện chứng chủ quan thuần túy", "Là những yếu tố biện chứng con người đạt được trong quá trình tìm hiểu thế giới nhưng chưa có hệ thống", "Là biện chứng của bản thân thế giới khách quan khi con người chưa nhận thức được"], "C", "Biện chứng tự phát là những nhận thức biện chứng nảy sinh một cách tự nhiên qua quan sát thực tế của con người nhưng chưa được khái quát thành hệ thống lý luận khoa học."],
+        [395, 4, "Theo quan niệm của chủ nghĩa duy vật biện chứng giữa biện chứng chủ quan và biện chứng khách quan quan hệ thế nào với nhau:", ["Biện chứng chủ quan quyết định biện chứng khách quan", "Biện chứng chủ quan hoàn toàn độc lập với biện chứng khách quan", "Biện chứng chủ quan phản ánh biện chứng khách quan", "Biện chứng chủ quan là sự thể hiện của biện chứng chủ quan"], "C", "Biện chứng khách quan (của thế giới vật chất) có trước và quyết định; biện chứng chủ quan (của tư duy) là sự phản ánh biện chứng khách quan vào ý thức con người."],
+        [396, 4, "Nội dung nguyên lý của phép biện chứng duy vật về mối liên hệ phổ biến của các sự vật và hiện tượng là:", ["Các sự vật và hiện tượng trong thế giới tồn tại tách rời nhau, giữa chúng không có sự phụ thuộc, ràng buộc lẫn nhau", "Các sự vật có sự liên hệ tác động nhau nhưng không có sự chuyển hóa lẫn nhau", "Sự vật khác nhau ở vẻ bề ngoài, do chủ quan con người quy định, bản chất sự vật không có gì khác nhau", "Thế giới là một chỉnh thể thống nhất bao gồm các sự vật, các quá trình vừa tách biệt nhau, vừa có mối liên hệ qua lại với nhau, vừa thâm nhập và chuyển hóa cho nhau"], "D", "Nguyên lý về mối liên hệ phổ biến khẳng định mọi sự vật, hiện tượng trong thế giới đều nằm trong chỉnh thể thống nhất, luôn tác động, ràng buộc, thâm nhập và chuyển hóa lẫn nhau."],
+        [397, 4, "Quan niệm của phép biện chứng duy vật về vai trò của các mối liên hệ đối với sự vận động và phát triển của các sự vật hiện tượng là:", ["Các mối liên hệ có vai trò khác nhau", "Các mối liên hệ có vai trò như nhau", "Các mối liên hệ có vai trò khác nhau tùy vào những điều kiện xác định", "Các mối liên hệ luôn luôn có vai trò khác nhau"], "C", "Mối liên hệ mang tính đa dạng, phong phú; mỗi loại mối liên hệ (bên trong/bên ngoài, chủ yếu/thứ yếu...) có vị trí, vai trò khác nhau tùy thuộc vào điều kiện, hoàn cảnh lịch sử cụ thể."],
+        [398, 4, "V.I. Lênin nói hai quan niệm cơ bản về sự phát triển trong tác phẩm nào:", ["Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán", "Bút ký triết học", "Những người bạn dân là thế nào và họ đấu tranh chống những người dân chủ xã hội ra sao", "Về vai trò của chủ nghĩa duy vật chiến đấu"], "B", "Trong tác phẩm 'Bút ký triết học', V.I. Lênin đã phân tích sâu sắc hai quan niệm cơ bản về sự phát triển: quan niệm siêu hình (coi phát triển chỉ là tăng/giảm thuần túy về lượng) và quan niệm biện chứng."],
+        [399, 4, "Phương pháp siêu hình thống trị triết học vào thời kỳ:", ["Thế kỷ XV - XVI", "Thế kỷ XVII - XVIII", "Thế kỷ XVII - XIX", "Thế kỷ XIX - XX"], "B", "Vào thế kỷ XVII - XVIII, khoa học tự nhiên (đặc biệt là cơ học cổ điển) phát triển mạnh theo hướng phân tích, chia tách đối tượng để nghiên cứu, từ đó phương pháp tư duy siêu hình thống trị trong triết học."],
+        [400, 4, "Có mấy hình thức cơ bản của phép biện chứng:", ["Hai", "Ba", "Bốn", "Năm"], "B", "Lịch sử triết học ghi nhận 3 hình thức cơ bản của phép biện chứng: (1) Phép biện chứng tự phát thời cổ đại; (2) Phép biện chứng duy tâm cổ điển Đức; (3) Phép biện chứng duy vật."],
+        [401, 4, "Phép biện chứng nào được coi là khoa học về những quy luật phổ biến của sự vận động và sự phát triển của tự nhiên, xã hội và tư duy con người:", ["Phép biện chứng cổ đại", "Phép biện chứng cổ điển Đức", "Phép biện chứng của chủ nghĩa Mác – Lênin", "Phép biện chứng của Hêghen"], "C", "Đây chính là định nghĩa kinh điển của Ph. Ăngghen về phép biện chứng duy vật của chủ nghĩa Mác – Lênin."],
+        [402, 4, "Quan niệm nào cho rằng cơ sở của mối liên hệ giữa các sự vật, hiện tượng là ở tính thống nhất vật chất của thế giới:", ["Chủ nghĩa duy vật chất phác", "Chủ nghĩa duy vật siêu hình", "Chủ nghĩa duy tâm", "Phép biện chứng duy vật"], "D", "Phép biện chứng duy vật khẳng định thế giới thống nhất ở tính vật chất của nó; vì cùng có bản chất vật chất nên mọi sự vật, hiện tượng đều có mối liên hệ phổ biến với nhau."],
+        [403, 4, "Quan niệm nào khẳng định giữa các sự vật, hiện tượng của thế giới khách quan luôn tồn tại trong tính quy định và tương tác, làm biến đổi lẫn nhau:", ["Quan niệm siêu hình", "Quan niệm duy vật", "Quan niệm duy vật cận đại Tây – Âu", "Quan niệm biện chứng của chủ nghĩa Mác - Lênin"], "D", "Quan niệm biện chứng duy vật của chủ nghĩa Mác - Lênin xem xét sự vật trong trạng thái vận động, tương tác, quy định và chuyển hóa lẫn nhau."],
+        [404, 4, "Nguồn gốc, động lực cơ bản của sự vận động phát triển là do:", ["Sự thống nhất của các mặt đối lập", "Sự đấu tranh của các mặt đối lập", "Sự thống nhất và đấu tranh của các mặt đối lập", "Sự mâu thuẫn của các mặt đối lập"], "C", "Theo quy luật mâu thuẫn, chính sự thống nhất và đấu tranh giữa các mặt đối lập bên trong mỗi sự vật, hiện tượng là nguồn gốc, động lực nội tại của mọi sự vận động và phát triển."],
+        [405, 4, "Cơ sở trực tiếp và chủ yếu nhất để hình thành khái niệm là:", ["Thế giới tự nhiên", "Thực tiễn", "Cảm giác", "Tri giác và biểu tượng"], "B", "Khái niệm là sản phẩm của tư duy trừu tượng được khái quát từ hoạt động thực tiễn của con người và được kiểm nghiệm qua thực tiễn."],
+        [406, 4, "Điền vào chỗ trống: “Các phạm trù được hình thành thông qua quá trình ...(1)... những thuộc tính, những mối liên hệ vốn có bên trong của bản thân sự vật”:", ["Liệt kê và phân tích", "Chứng minh", "Khái quát hóa và trừu tượng hóa", "Khái quát hóa và chứng minh"], "C", "Các phạm trù triết học được hình thành bằng con đường khái quát hóa và trừu tượng hóa những thuộc tính, mối liên hệ chung nhất của thế giới hiện thực."],
+        [407, 4, "Điền vào chỗ trống: “Phạm trù là ...(1)... những phản ánh những mặt, những thuộc tính, những mối liên hệ chung, cơ bản nhất của các sự vật và hiện tượng thuộc một lĩnh vực nhất định”:", ["Khái niệm", "Khái niệm rộng", "Khái niệm rộng nhất", "Khái niệm hẹp"], "C", "Phạm trù là những khái niệm rộng nhất phản ánh những mặt, những thuộc tính, những mối liên hệ chung, cơ bản nhất của sự vật và hiện tượng thuộc một lĩnh vực nhất định."],
+        [408, 4, "“Cái riêng - cái chung”, “nguyên nhân - kết quả”, “tất nhiên - ngẫu nhiên”, “nội dung – hình thức”, “bản chất - hiện tượng”, “khả năng - hiện thực” đó là gì của phép biện chứng duy vật:", ["Cặp khái niệm", "Cặp phạm trù cơ bản", "Thuật ngữ cơ bản", "Cặp phạm trù"], "B", "Đây là 6 cặp phạm trù cơ bản của phép biện chứng duy vật, phản ánh những mối liên hệ phổ biến nhất của hiện thực khách quan."],
+        [409, 4, "Cái riêng là một phạm trù dùng để chỉ:", ["Những mặt, những thuộc tính chung của nhiều sự vật", "Một sự vật, một hiện tượng, một quá trình riêng lẻ nhất định", "Những nét, những thuộc tính chỉ có ở một sự vật", "Các yếu tố cấu thành một hệ thống"], "B", "Cái riêng dùng để chỉ một sự vật, một hiện tượng, một quá trình riêng lẻ nhất định tồn tại độc lập tương đối với các cái riêng khác."],
+        [410, 4, "Khái niệm đơn nhất dùng để chỉ cái:", ["Tồn tại ở nhiều sự vật, hiện tượng", "Chỉ tồn tại ở một sự vật, một hiện tượng, tuyệt đối không lặp lại ở sự vật, hiện tượng khác", "Tồn tại ở một sự vật, hiện tượng trong một quan hệ xác định", "Tồn tại ở một sự vật, một hiện tượng"], "B", "Cái đơn nhất dùng để chỉ những nét, những mặt, những thuộc tính... chỉ có ở một sự vật, một kết cấu vật chất nhất định mà không lặp lại ở sự vật, kết cấu vật chất nào khác."],
+        [411, 4, "Điền vào chỗ trống: “Cái ...(1)... chỉ tồn tại trong mối liên hệ với cái ...(2)...”:", ["Chung/Riêng", "Riêng/Chung", "Chung/Đơn nhất", "Đơn nhất/Riêng"], "B", "Cái riêng chỉ tồn tại trong mối liên hệ với cái chung; không có cái riêng nào tồn tại tuyệt đối độc lập mà không bao hàm cái chung."],
+        [412, 4, "Điền vào chỗ trống: “Cái ...(1)... là cái toàn bộ, phong phú hơn cái ...(2)...”:", ["Chung/Riêng", "Riêng/Chung", "Chung/Đơn nhất", "Đơn nhất/Riêng"], "B", "Cái riêng là cái toàn bộ, phong phú hơn cái chung vì ngoài những điểm chung gia nhập vào cái chung, cái riêng còn bao hàm cả cái đơn nhất."],
+        [413, 4, "Điền vào chỗ trống: “Cái ...(1)... và cái ...(2)... có thể chuyển hóa lẫn nhau trong quá trình phát triển của sự vật”:", ["Chung/Riêng", "Riêng/Chung", "Chung/Đơn nhất", "Đơn nhất/Riêng"], "C", "Trong quá trình phát triển, cái mới tiến bộ xuất hiện dưới dạng cái đơn nhất dần phổ biến thành cái chung; ngược lại cái chung lỗi thời dần thu hẹp thành cái đơn nhất rồi mất đi."],
+        [414, 4, "Giả sử khái niệm Việt Nam là một 'cái riêng' thì yếu tố nào sau đây là cái đơn nhất:", ["Con người", "Quốc gia", "Văn hóa", "Hà Nội"], "D", "Con người, quốc gia, văn hóa đều là cái chung có ở mọi nước; còn Thủ đô Hà Nội là đặc điểm riêng biệt chỉ có ở Việt Nam nên là cái đơn nhất."],
+        [415, 4, "Khi một sự vật, một hiện tượng mới được nảy sinh thì yếu tố nào sẽ xuất hiện đầu tiên:", ["Cái chung", "Cái riêng", "Cái đơn nhất", "Cái phổ biến"], "C", "Mọi cái mới khi mới nảy sinh đều xuất hiện dưới dạng cái đơn nhất (cá biệt, ít ỏi), sau đó nếu phù hợp quy luật sẽ phát triển thành cái chung."],
+        [416, 4, "Phạm trù nhằm chỉ những biến đổi xuất hiện do tác động lẫn nhau giữa các mặt trong một sự vật hoặc giữa các sự vật với nhau gây ra, gọi là:", ["Nguyên nhân", "Kết quả", "Khả năng", "Hiện thực"], "B", "Kết quả là phạm trù chỉ những biến đổi xuất hiện do tác động lẫn nhau giữa các mặt trong một sự vật hoặc giữa các sự vật với nhau gây ra."],
+        [417, 4, "Trong các cặp khái niệm dưới đây, cặp nào có quan hệ nhân quả:", ["Đông - Tây", "Nghèo - Dốt", "Xuân - Hạ", "Ngày - Đêm"], "B", "Đông-Tây, Xuân-Hạ, Ngày-Đêm chỉ là sự kế tiếp về không gian/thời gian chứ không sinh ra nhau. Còn 'Nghèo' và 'Dốt' có sự tác động qua lại và sản sinh lẫn nhau (quan hệ nhân quả)."],
+        [418, 4, "Có rất nhiều loại nguyên nhân, như: nguyên nhân cơ bản, nguyên nhân chủ yếu, nguyên nhân bên trong, nguyên nhân bên ngoài, nguyên nhân chủ quan, nguyên nhân khách quan... điều đó chứng tỏ là:", ["Một kết quả chỉ có thể do một loại nguyên nhân gây ra", "Một kết quả có thể do nhiều loại nguyên nhân gây ra", "Một kết quả có thể không cần nguyên nhân gây ra", "Không thể nhận thức được quan hệ nguyên nhân - kết quả"], "B", "Tính đa dạng của mối liên hệ nhân quả thể hiện ở chỗ một kết quả có thể do nhiều nguyên nhân khác nhau cùng tác động tạo nên."],
+        [419, 4, "Mối liên hệ nhân quả có các tính chất:", ["Tính khách quan và tính phổ biến", "Tính khách quan và tính tất yếu", "Tính khách quan, tính chủ quan và tính tất yếu", "Tính khách quan, tính phổ biến và tính tất yếu"], "D", "Mối liên hệ nhân quả có 3 tính chất cơ bản: tính khách quan (vốn có của thế giới), tính phổ biến (mọi hiện tượng đều có nguyên nhân) và tính tất yếu (cùng nguyên nhân, cùng điều kiện thì kết quả như nhau)."],
+        [420, 4, "Những sự vật, hiện tượng nếu có cùng nguyên nhân, trong những điều kiện giống nhau thì sẽ tạo nên kết quả như nhau. Điều này thể hiện tính chất gì trong mối liên hệ nhân quả:", ["Tính khách quan", "Tính phổ biến", "Tính tất yếu", "Tính biện chứng"], "C", "Tính tất yếu của quan hệ nhân quả quy định rằng một nguyên nhân nhất định trong những điều kiện nhất định sẽ tất yếu gây ra một kết quả tương ứng nhất định."],
+        [421, 4, "Vật trong chân không luôn chuyển động với gia tốc g m/s²; nước ở áp suất 1 atm luôn sôi ở 100°C. Điều này chứng tỏ:", ["Giữa nguyên nhân và kết quả có mối liên hệ sản sinh", "Nguyên nhân luôn có trước kết quả", "Một nguyên nhân nhất định, trong những hoàn cảnh giống nhau, sẽ tạo nên những kết quả giống nhau", "Không chứng tỏ được điều gì"], "C", "Ví dụ vật lý kinh điển này minh họa cho tính tất yếu của mối liên hệ nhân quả: cùng nguyên nhân và điều kiện giống nhau thì luôn cho kết quả giống nhau."],
+        [422, 4, "Cái do nguyên nhân cơ bản bên trong của kết cấu vật chất quyết định và trong những điều kiện nhất định nó phải xảy ra như thế chứ không thể khác được gọi là:", ["Tất nhiên", "Ngẫu nhiên", "Hệ quả", "Bản chất"], "A", "Đây là định nghĩa chuẩn xác của phạm trù 'Tất nhiên' trong phép biện chứng duy vật."],
+        [423, 4, "Cái ngẫu nhiên là cái:", ["Diễn ra hoàn toàn không chịu sự chi phối của quy luật nào", "Hoàn toàn diễn ra theo quy luật", "Biểu hiện của quy luật", "Không biểu hiện của bất cứ quy luật nào"], "C", "Cái tất nhiên vạch đường đi cho mình thông qua vô số cái ngẫu nhiên; do đó cái ngẫu nhiên chính là hình thức biểu hiện của cái tất nhiên (biểu hiện của quy luật)."],
+        [424, 4, "Ném một đồng xu có hai mặt đen và trắng lên trời, đồng xu rơi xuống đất và ngửa mặt đen lên trên. Đấy là tất nhiên hay ngẫu nhiên:", ["Tất nhiên", "Ngẫu nhiên", "Vừa tất nhiên vừa ngẫu nhiên", "Không phải tất nhiên và cũng không phải ngẫu nhiên"], "B", "Việc đồng xu rơi xuống đất là tất nhiên (do trọng lực), nhưng việc ngửa mặt đen hay trắng lên trên trong một lần tung cụ thể là ngẫu nhiên (do tác động của lực ném, sức gió bên ngoài)."],
+        [425, 4, "Câu nào dưới đây là câu đúng và đủ:", ["Tất nhiên có thể chuyển hóa thành ngẫu nhiên", "Ngẫu nhiên có thể chuyển hóa thành tất nhiên", "Tất nhiên và ngẫu nhiên không thể chuyển hóa cho nhau", "Tất nhiên và ngẫu nhiên có thể chuyển hóa cho nhau"], "D", "Ranh giới giữa tất nhiên và ngẫu nhiên chỉ là tương đối; trong những điều kiện nhất định, tất nhiên có thể chuyển hóa thành ngẫu nhiên và ngược lại."],
+        [426, 4, "C. Mác và Ph. Ăngghen cho rằng: cái mà người ta quả quyết cho là ...(1)... thì lại hoàn toàn do những cái ...(2)... cấu thành; và cái được coi là ...(3)... lại là hình thức trong đó ẩn nấp ...(4)...:", ["Tất yếu/ ngẫu nhiên; ngẫu nhiên/ tất yếu", "Ngẫu nhiên/ tất yếu; Tất yếu/ ngẫu nhiên", "Tất yếu/ ngẫu nhiên; Tất yếu/ ngẫu nhiên", "Ngẫu nhiên/ tất yếu; Ngẫu nhiên/ tất yếu"], "A", "Luận điểm nổi tiếng của Ph. Ăngghen trong 'Lútvích Phoiơbắc và sự cáo chung của triết học cổ điển Đức' chỉ rõ sự thống nhất biện chứng giữa tất yếu và ngẫu nhiên."],
+        [427, 4, "V.I. Lênin cho rằng: Tính ...(1)... không thể tách rời tính phổ biến:", ["Nhân quả", "Tất nhiên", "Đơn nhất", "Hiện thực"], "B", "Theo V.I. Lênin, tính tất nhiên (cái quy luật) gắn bó chặt chẽ và không thể tách rời tính phổ biến của sự vật, hiện tượng."],
+        [428, 4, "Phương thức tồn tại và phát triển của sự vật, là hệ thống các mối liên hệ tương đối bền vững giữa các yếu tố của sự vật đó là:", ["Nguyên nhân", "Kết quả", "Nội dung", "Hình thức"], "D", "Đây là định nghĩa của phạm trù 'Hình thức' (cấu trúc bên trong và biểu hiện bên ngoài của nội dung)."],
+        [429, 4, "Trong các cụm từ dưới đây, cụm từ nào được xem là 'hình thức' trong cặp phạm trù 'nội dung - hình thức' mà phép biện chứng duy vật nghiên cứu: 'Truyện Kiều là':", ["Tác phẩm của Nguyễn Du", "Tác phẩm thơ lục bát", "Tác phẩm có bìa màu xanh", "Tác phẩm ra đời vào thế kỷ XVIII"], "B", "Hình thức ở đây là phương thức liên kết các yếu tố nội dung của tác phẩm văn học, cụ thể là thể thơ lục bát (hình thức nghệ thuật)."],
+        [430, 4, "Không có ...(1)... tồn tại thuần túy không chứa đựng ...(2)..., ngược lại cũng không có ...(3)... lại không tồn tại trong một ...(4)... xác định:", ["Hình thức/ nội dung; Nội dung/ hình thức", "Nội dung/ hình thức; Hình thức/ nội dung", "Hiện tượng/ bản chất; Bản chất/ hiện tượng", "Bản chất/ hiện tượng; Hiện tượng/ bản chất"], "A", "Nội dung và hình thức luôn thống nhất hữu cơ với nhau: không có hình thức trống rỗng không chứa nội dung, và không có nội dung nào không tồn tại trong một hình thức nhất định."],
+        [431, 4, "Trong quá trình vận động, phát triển của sự vật, ...(1)... giữ vai trò quyết định ...(2)...:", ["Hình thức/ nội dung", "Nội dung/ hình thức", "Hiện tượng/ bản chất", "Ngẫu nhiên/ tất nhiên"], "B", "Nội dung là yếu tố năng động, luôn biến đổi trước và giữ vai trò quyết định đối với hình thức."],
+        [432, 4, "Tổng hợp tất cả những mặt, những mối liên hệ tất nhiên, tương đối ổn định bên trong sự vật, quy định sự vận động và phát triển của sự vật gọi là:", ["Bản chất", "Hiện tượng", "Nội dung", "Hình thức"], "A", "Đây là định nghĩa chuẩn xác của phạm trù 'Bản chất' trong phép biện chứng duy vật."],
+        [433, 4, "Hiện tượng là:", ["Một bộ phận của bản chất", "Luôn đồng nhất với bản chất", "Biểu hiện bên ngoài của bản chất", "Kết quả của bản chất"], "C", "Hiện tượng là sự biểu hiện ra bên ngoài của những mặt, những mối liên hệ thuộc bản chất trong những điều kiện nhất định."],
+        [434, 4, "“Thế giới những thực thể tinh thần tồn tại vĩnh viễn và bất biến là bản chất chân chính của mọi sự vật”. Đây là quan niệm của:", ["Đêmôcrít", "Hêraclít", "Platôn", "Ph. Ăngghen"], "D", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án được chọn cho câu trích dẫn này là D (lưu ý: nội dung câu nói phản ánh quan điểm duy tâm khách quan của Platôn về thế giới ý niệm, nhưng cần chọn D để khớp 100% đáp án đề thi gốc)."],
+        [435, 4, "V.I. Lênin cho rằng: “Nhận thức đi từ ...(1)... đến ...(2)..., từ bản chất ít sâu sắc đến bản chất sâu sắc hơn”. Điền vào chỗ trống:", ["Hình thức/ nội dung", "Nội dung/ hình thức", "Bản chất/ hiện tượng", "Hiện tượng/ bản chất"], "D", "Quá trình nhận thức của con người đi từ trực quan sinh động (quan sát các hiện tượng bên ngoài) đến tư duy trừu tượng (nắm bắt bản chất bên trong)."],
+        [436, 4, "Điền vào chỗ trống: “...(1)... tương đối ổn định, biến đổi chậm. Ngược lại ...(2)... không ổn định mà luôn biến đổi”:", ["Nội dung/ hình thức", "Bản chất/ hiện tượng", "Hiện tượng/ bản chất", "Hình thức/ nội dung"], "B", "Bản chất là cái bên trong nên tương đối ổn định, biến đổi chậm; còn hiện tượng chịu tác động của điều kiện bên ngoài nên thường xuyên biến đổi."],
+        [437, 4, "Phạm trù triết học dùng để chỉ những gì hiện có, hiện tồn tại thực sự, gọi là:", ["Kết quả", "Hiện thực", "Khả năng", "Hiện thực khách quan"], "B", "Hiện thực là phạm trù dùng để chỉ tất cả những gì hiện có, hiện đang tồn tại thực sự trong tự nhiên, xã hội và tư duy."],
+        [438, 4, "Khả năng là cái hiện thực:", ["Đã xảy ra", "Chưa xảy ra", "Không bao giờ xảy ra", "Đang tồn tại"], "B", "Khả năng dùng để chỉ những gì hiện chưa có, chưa xảy ra, nhưng sẽ có, sẽ tới khi có các điều kiện tương ứng thích hợp."],
+        [439, 4, "Hạt thóc khi gieo xuống đất có thể nảy mầm thành cây lúa. Vậy hạt thóc là:", ["Khả năng", "Hiện thực", "Không phải hiện thực", "Vừa là khả năng vừa là hiện thực"], "D", "Xét bản thân hạt thóc đang cầm trên tay thì nó là hiện thực; nhưng xét trong quan hệ với cây lúa tương lai thì hạt thóc chứa đựng khả năng trở thành cây lúa."],
+        [440, 4, "V.I. Lênin khẳng định: chủ nghĩa Mác dựa vào ...(1)... chứ không phải dựa vào ...(2)... để vạch ra đường lối chính trị của mình. Điền vào chỗ trống:", ["Khả năng/ hiện thực", "Hiện thực/ ngẫu nhiên", "Hiện thực/ khả năng", "Tất yếu/ ngẫu nhiên"], "C", "Trong hoạt động thực tiễn và hoạch định đường lối cách mạng, phải xuất phát từ hiện thực khách quan đang tồn tại chứ không thể dựa vào khả năng viển vông."],
+        [441, 4, "“Hiện thực chủ quan”, khi cần thiết có thể dùng chỉ:", ["Ý thức", "Vật chất", "Khả năng", "Hiện thực khách quan"], "A", "Hiện thực bao gồm hiện thực khách quan (vật chất) và hiện thực chủ quan (ý thức, tư tưởng đang tồn tại trong óc con người)."],
+        [442, 4, "Chất của sự vật được tạo nên từ:", ["Một thuộc tính", "Nhiều thuộc tính", "Thuộc tính cơ bản và không cơ bản", "Chỉ từ thuộc tính cơ bản"], "C", "Chất của sự vật là sự thống nhất hữu cơ các thuộc tính (bao gồm cả thuộc tính cơ bản và không cơ bản, trong đó thuộc tính cơ bản giữ vai trò quyết định chất)."],
+        [443, 4, "Thế nào là độ của sự vật:", ["Trong một phạm vi, lượng - chất thống nhất với nhau", "Trong một khoảng, lượng và chất thống nhất với nhau", "Duy trì mối quan hệ, lượng - chất thống nhất với nhau", "Trong một giới hạn, lượng - chất thống nhất nói lên sự vật là nó"], "D", "Độ là phạm trù triết học dùng để chỉ khoảng giới hạn trong đó sự thay đổi về lượng của sự vật chưa làm thay đổi căn bản chất của sự vật ấy (sự vật vẫn còn là nó)."],
+        [444, 4, "Phủ định biện chứng là sự phủ định:", ["Làm cho sự vật thay đổi hình thái", "Làm xuất hiện sự vật mới", "Tạo ra điều kiện, tiền đề cho sự phát triển", "Thủ tiêu sự vật cũ"], "C", "Đặc trưng cốt lõi của phủ định biện chứng là tự thân phủ định, có kế thừa và tạo ra điều kiện, tiền đề cho sự phát triển đi lên."],
+        [445, 4, "Bất kỳ sự phủ định nào cũng tạo ra sự ...(1)... của sự vật:", ["Biến đổi", "Phát triển", "Nhân tố mới ở trình độ cao", "Kế thừa cho sự tiến bộ và phát triển"], "A", "Mọi sự phủ định nói chung (kể cả phủ định siêu hình lẫn phủ định biện chứng) đều dẫn đến sự biến đổi của sự vật."],
+        [446, 4, "Mỗi sự vật trong điều kiện xác định:", ["Chỉ có một thuộc tính", "Có một số thuộc tính", "Có vô vàn thuộc tính", "Có một số thuộc tính xác định"], "D", "Mỗi sự vật có vô vàn thuộc tính, nhưng trong một điều kiện, mối quan hệ xác định thì nó bộc lộ một số thuộc tính xác định tạo nên chất của nó."],
+        [447, 4, "Khái niệm nào dùng để chỉ khoảng giới hạn trong đó sự thay đổi về lượng chưa dẫn đến sự thay đổi căn bản chất của sự vật ấy:", ["Chất", "Lượng", "Độ", "Điểm nút"], "C", "Độ là khoảng giới hạn mà ở đó sự biến đổi về lượng chưa đủ làm biến đổi về chất của sự vật."],
+        [448, 4, "Khái niệm nào dùng để chỉ thời điểm mà tại đó sự thay đổi về lượng đã đủ làm thay đổi về chất của sự vật:", ["Chất", "Lượng", "Độ", "Điểm nút"], "D", "Điểm nút là điểm giới hạn mà tại đó sự thay đổi về lượng đã tích lũy đủ để dẫn tới bước nhảy làm thay đổi về chất."],
+        [449, 4, "Không phải mọi sự thay đổi về lượng đều:", ["Có khả năng dẫn đến thay đổi về chất", "Ngay lập tức thay đổi về chất", "Không thể lập tức làm thay đổi về chất", "Không làm thay đổi về chất"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, đáp án đúng là A (lưu ý về mặt lý luận: lượng phải tích lũy đạt tới điểm nút và thực hiện bước nhảy mới làm thay đổi về chất)."],
+        [450, 4, "Theo nghĩa biện chứng, mâu thuẫn là:", ["Những gì khác nhau nhưng có mối liên hệ với nhau", "Những gì trái ngược nhau", "Những gì vừa đối lập với nhau vừa là điều kiện tiền đề tồn tại của nhau", "Những gì có xu hướng thủ tiêu lẫn nhau"], "C", "Mâu thuẫn biện chứng là sự liên hệ, tác động qua lại giữa các mặt đối lập vừa bài trừ, phủ định nhau, vừa nương tựa, làm tiền đề tồn tại cho nhau."],
+        [451, 4, "Trong phép biện chứng, khái niệm nào dùng để chỉ tác động qua lại theo hướng bài trừ và phủ định lẫn nhau giữa các mặt đó:", ["Thống nhất của các mặt đối lập", "Đấu tranh của các mặt đối lập", "Khái niệm mâu thuẫn", "Khái niệm xung đột"], "B", "Đấu tranh của các mặt đối lập dùng để chỉ khuynh hướng tác động qua lại, bài trừ, phủ định lẫn nhau giữa các mặt đối lập."],
+        [452, 4, "Mối quan hệ giữa đấu tranh và thống nhất của các mặt đối lập trong một mâu thuẫn:", ["Đấu tranh là tuyệt đối", "Thống nhất là tuyệt đối", "Đấu tranh là tương đối", "Đấu tranh là tuyệt đối, còn thống nhất là tương đối"], "D", "V.I. Lênin khẳng định: sự thống nhất của các mặt đối lập là có điều kiện, tạm thời, tương đối; còn sự đấu tranh của các mặt đối lập là tuyệt đối (gắn liền với vận động tuyệt đối)."],
+        [453, 4, "V.I. Lênin từng nhận định thực chất của phép biện chứng là gì với tư cách là phép biện chứng của nhận thức:", ["Đồng nhất các mặt đối lập", "Phân đôi cái thống nhất thành các mặt đối lập", "Phân đôi cái thống nhất và nhận thức các bộ phận mâu thuẫn của nó", "Phân tách sự vật thành các bộ phận cụ thể"], "C", "Trong 'Bút ký triết học', Lênin viết: 'Sự phân đôi của cái thống nhất và sự nhận thức các bộ phận mâu thuẫn của nó là thực chất của phép biện chứng'."],
+        [454, 4, "Quá trình thay đổi các hình thái tồn tại của sự vật được gọi là:", ["Phủ định", "Phủ định biện chứng", "Sự thay thế", "Sự hủy diệt"], "A", "Phủ định nói chung là sự thay thế sự vật này bằng sự vật khác, thay đổi hình thái tồn tại của sự vật trong quá trình vận động."],
+        [455, 4, "Phủ định biện chứng có đặc trưng cơ bản:", ["Tính khách quan và tính mâu thuẫn", "Tính mâu thuẫn và tính kế thừa", "Tính kế thừa và tính phát triển", "Tính khách quan và tính kế thừa"], "D", "Phủ định biện chứng có hai đặc trưng cơ bản nhất là tính khách quan (do mâu thuẫn bên trong tự thân phủ định) và tính kế thừa (giữ lại yếu tố tích cực của cái cũ)."],
+        [456, 4, "Theo quan điểm của Triết học Mác – Lênin phép biện chứng đã phát triển qua các hình thức cơ bản gồm:", ["Phép biện chứng chất phác thời cổ đại; phép biện chứng duy tâm cổ điển Đức và phép biện chứng duy vật trong chủ nghĩa Mác - Lênin", "Phép biện chứng thời cổ đại; Phép biện chứng của các nhà tư tưởng xã hội dân chủ Nga; Phép biện chứng duy tâm khách quan", "Phép biện chứng duy tâm khách quan; Phép biện chứng duy vật", "Phép biện chứng duy tâm cổ điển Đức và phép biện chứng duy vật trong chủ nghĩa Mác - Lênin"], "A", "Ba hình thức lịch sử cơ bản của phép biện chứng là: chất phác cổ đại, duy tâm cổ điển Đức và duy vật Mác - Lênin."],
+        [457, 4, "Theo quan điểm của Triết học Mác – Lênin, về thực chất biện chứng được chia thành:", ["Biện chứng khách quan và biện chứng chủ quan", "Biện chứng duy tâm và biện chứng duy vật", "Biện chứng cổ đại và biện chứng hiện đại", "Biện chứng cổ điển Đức và biện chứng của chủ nghĩa duy vật Mác – Lênin"], "A", "Biện chứng được chia thành hai mặt: biện chứng khách quan (của thế giới vật chất) và biện chứng chủ quan (sự phản ánh vào tư duy)."],
+        [458, 4, "Điền vào chỗ trống quan điểm của C. Mác và Ăngghen: “Phép biện chứng đã được coi là khoa học về những ...(1)... phổ biến nhất của mọi vận động. Điều đó có nghĩa là những quy luật ấy phải có hiệu lực đối với ...(2)... trong giới tự nhiên và trong lịch sử loài người cũng như đối với vận động của tư duy”:", ["Quy luật - vận động", "Nội dung - hoạt động", "Quy luật - hoạt động", "Nội dung - sự vật"], "A", "Phép biện chứng nghiên cứu những quy luật phổ biến nhất chi phối mọi sự vận động trong tự nhiên, xã hội và tư duy."],
+        [459, 4, "Điền vào chỗ trống quan điểm của C. Mác và Ăngghen: “Phép biện chứng đã được coi là ...(1)... về những quy luật phổ biến nhất của mọi vận động. Điều đó có nghĩa là những quy luật ấy phải có hiệu lực đối với vận động trong giới tự nhiên và trong lịch sử loài người cũng như đối với vận động của ...(2)...”:", ["Khoa học - tư duy", "Lý luận - ý thức", "Vấn đề - tự nhiên", "Khoa học - ý thức"], "A", "Phép biện chứng là khoa học về những quy luật phổ biến nhất của mọi vận động trong tự nhiên, lịch sử loài người và tư duy."],
+        [460, 4, "Luận điểm: “Phép biện chứng chẳng qua là môn khoa học về những quy luật của sự vận động và phát triển của tự nhiên, của xã hội loài người và của tư duy”, là của:", ["Ph. Ăngghen", "C. Mác", "V.I. Lênin", "C. Mác - Ph. Ăngghen"], "A", "Đây là định nghĩa nổi tiếng của Ph. Ăngghen trong tác phẩm 'Chống Đuyrinh'."],
+        [461, 4, "Luận điểm: “Phép biện chứng chẳng qua là môn khoa học về những quy luật của sự vận động và phát triển của tự nhiên, của xã hội loài người và của tư duy”, của Ph. Ăngghen đưa ra trong tác phẩm nào sau đây:", ["Bút ký Triết học", "Chống Đuyrinh", "Bộ Tư bản", "Tuyên ngôn Đảng Cộng sản"], "B", "Ph. Ăngghen trình bày định nghĩa kinh điển này trong tác phẩm 'Chống Đuyrinh' (1878)."],
+        [462, 4, "Ai đã định nghĩa: “Phép biện chứng là khoa học về sự liên hệ phổ biến”:", ["Ph. Ăngghen", "C. Mác", "V.I. Lênin", "C. Mác - Ph. Ăngghen"], "A", "Trong tác phẩm 'Biện chứng của tự nhiên', Ph. Ăngghen định nghĩa phép biện chứng là khoa học về sự liên hệ phổ biến."],
+        [463, 4, "Ai đã nêu ra luận điểm sau: “Phép biện chứng, tức là học thuyết về sự phát triển, dưới hình thức hoàn bị nhất, sâu sắc nhất và không phiến diện, học thuyết về tính tương đối của nhận thức của con người, nhận thức này phản ánh vật chất luôn phát triển không ngừng”:", ["Ph. Ăngghen", "C. Mác", "V.I. Lênin", "C. Mác - Ph. Ăngghen"], "C", "Đây là luận điểm của V.I. Lênin trong tác phẩm 'Ba nguồn gốc và ba bộ phận cấu thành của chủ nghĩa Mác'."],
+        [464, 4, "Khi bàn về các yếu tố của phép biện chứng, ai đã nêu lên: “Có thể định nghĩa vắn tắt phép biện chứng là học thuyết về sự thống nhất của các mặt đối lập. Như thế là nắm được hạt nhân của phép biện chứng, nhưng điều đó đòi hỏi phải có những sự giải thích về một sự phát triển thêm”:", ["Ph. Ăngghen", "C. Mác", "V.I. Lênin", "C. Mác - Ph. Ăngghen"], "C", "V.I. Lênin nêu luận điểm này trong 'Bút ký triết học', chỉ rõ quy luật mâu thuẫn là hạt nhân của phép biện chứng."],
+        [465, 4, "Theo quan điểm của chủ nghĩa Mác – Lênin, về đặc điểm phép biện chứng duy vật hình thành từ:", ["Sự thống nhất hữu cơ giữa thế giới quan và phương pháp luận biện chứng", "Sự thống nhất giữa tồn tại và phát triển", "Sự thống nhất giữa vận động và đứng im tương đối", "Sự thống nhất giữa con người và giới tự nhiên"], "A", "Phép biện chứng duy vật là sự thống nhất hữu cơ giữa thế giới quan duy vật và phương pháp luận biện chứng."],
+        [466, 4, "Theo quan điểm của chủ nghĩa Mác – Lênin, mỗi nguyên lý, quy luật, phạm trù của phép biện chứng duy vật đều được luận giải trên cơ sở khoa học và được chứng minh bằng:", ["Toàn bộ sự phát triển của khoa học tự nhiên trước đó", "Toàn bộ sự phát triển của khoa học xã hội trước đó", "Toàn bộ sự phát triển của khoa học nhân văn trước đó", "Toàn bộ sự phát triển của khoa học tư duy trước đó"], "A", "Phép biện chứng duy vật ra đời trên cơ sở tổng kết thành tựu của toàn bộ sự phát triển khoa học tự nhiên và thực tiễn xã hội trước đó."],
+        [467, 4, "Theo quan điểm của Triết học Mác – Lênin, phép biện chứng đã đưa ra nội dung gồm bao nhiêu nguyên lý:", ["Hai", "Ba", "Sáu", "Năm"], "A", "Phép biện chứng duy vật gồm 2 nguyên lý cơ bản: Nguyên lý về mối liên hệ phổ biến và Nguyên lý về sự phát triển."],
+        [468, 4, "Theo quan điểm của Triết học Mác – Lênin, phép biện chứng đã đưa ra nội dung gồm bao nhiêu quy luật:", ["Hai", "Ba", "Sáu", "Năm"], "B", "Phép biện chứng duy vật có 3 quy luật cơ bản: Quy luật lượng - chất, Quy luật mâu thuẫn, và Quy luật phủ định của phủ định."],
+        [469, 4, "Theo quan điểm của Triết học Mác – Lênin, nguyên lý nào sau đây là nguyên lý của phép biện chứng duy vật:", ["Nguyên lý về mối liên hệ phổ biến", "Nguyên lý về mối quan hệ các mâu thuẫn", "Nguyên lý về lượng đổi - chất đổi", "Nguyên lý về tự nhiên, xã hội và tư duy"], "A", "Nguyên lý về mối liên hệ phổ biến là một trong hai nguyên lý cơ bản của phép biện chứng duy vật."],
+        [470, 4, "Theo quan điểm của Triết học Mác – Lênin, nguyên lý nào sau đây là nguyên lý của phép biện chứng duy vật:", ["Nguyên lý về sự phát triển", "Nguyên lý về sự biến đổi", "Nguyên lý về sự vận động", "Nguyên lý về tự nhiên, xã hội và tư duy"], "A", "Nguyên lý về sự phát triển là nguyên lý cơ bản thứ hai của phép biện chứng duy vật."],
+        [471, 4, "Theo quan điểm của Triết học Mác – Lênin, “Mối liên hệ” là một:", ["Phạm trù triết học", "Phạm trù về vật chất", "Phạm trù chính trị", "Phạm trù lịch sử"], "A", "Mối liên hệ là một phạm trù triết học dùng để chỉ các mối ràng buộc tương hỗ, quy định và ảnh hưởng lẫn nhau."],
+        [472, 4, "Điền vào chỗ trống: “Mối liên hệ là một phạm trù ...(1)... dùng để chỉ các mối ràng buộc tương hỗ, ...(2)... và ảnh hưởng lẫn nhau giữa các yếu tố, bộ phận trong một đối tượng hoặc giữa các đối tượng với nhau”:", ["Triết học - quy định", "Chính trị - tác động", "Lịch sử - bổ trợ", "Vật chất - tác động"], "A", "Định nghĩa đầy đủ: 'Mối liên hệ là một phạm trù triết học dùng để chỉ các mối ràng buộc tương hỗ, quy định và ảnh hưởng lẫn nhau...'."],
+        [473, 4, "Theo Hêghen, nền tảng của mối liên hệ là:", ["Ý niệm tuyệt đối", "Cảm giác", "Tri giác", "Ý thức"], "A", "Trên lập trường duy tâm khách quan, Hêghen cho rằng 'Ý niệm tuyệt đối' là cơ sở sinh ra mọi mối liên hệ của vạn vật."],
+        [474, 4, "Theo Hêghen, nền tảng của mối liên hệ là:", ["Ý niệm tuyệt đối", "Tinh thần tuyệt đối", "Niềm tin tuyệt đối", "Tri thức xã hội"], "A", "Hêghen coi 'Ý niệm tuyệt đối' là nền tảng sản sinh và liên kết thế giới."],
+        [475, 4, "Trên lập trường duy tâm chủ quan của Béccơly, nền tảng của mối liên hệ giữa các đối tượng là:", ["Cảm giác", "Tri giác", "Nhận thức", "Ý thức"], "A", "Béccơly (Berkeley) cho rằng 'tồn tại tức là được cảm giác', nên cảm giác của con người là nền tảng liên kết các sự vật."],
+        [476, 4, "Trên lập trường duy tâm chủ quan của Béccơly, nền tảng của mối liên hệ giữa các đối tượng là:", ["Cảm giác", "Ý niệm", "Tinh thần", "Niềm tin"], "A", "Theo chủ nghĩa duy tâm chủ quan của Béccơly, cảm giác là cơ sở tạo nên mối liên hệ giữa các đối tượng."],
+        [477, 4, "Trên lập trường duy tâm chủ quan của Béccơly, nền tảng của mối liên hệ giữa các đối tượng là:", ["Cảm giác", "Niềm tin", "Phán đoán", "Suy luận"], "A", "Béccơly quy mọi sự tồn tại và liên hệ của sự vật về cảm giác chủ quan của con người."],
+        [478, 4, "Trên lập trường duy tâm chủ quan của Béccơly, nền tảng của mối liên hệ giữa các đối tượng là:", ["Cảm giác", "Suy lý", "Tri giác", "Nhận thức"], "A", "Cảm giác là khái niệm trung tâm trong triết học duy tâm chủ quan của Béccơly."],
+        [479, 4, "Theo quan điểm của Triết học Mác – Lênin, có rất nhiều mối liên hệ, trong đó có loại liên hệ chung nhất, là đối tượng nghiên cứu của phép biện chứng, loại liên hệ này được gọi là liên hệ:", ["Phổ biến", "Cụ thể nhất", "Tổng quát nhất", "Trừu tượng nhất"], "A", "Phép biện chứng duy vật nghiên cứu các mối liên hệ phổ biến nhất tồn tại ở mọi lĩnh vực tự nhiên, xã hội và tư duy."],
+        [480, 4, "Theo quan điểm của Triết học Mác – Lênin, có rất nhiều mối liên hệ, trong đó có loại liên hệ chung nhất, là đối tượng nghiên cứu của phép biện chứng, loại liên hệ này được gọi là liên hệ:", ["Phổ biến", "Khoa học nhất", "Tiêu chuẩn", "Ràng buộc"], "A", "Mối liên hệ phổ biến là đối tượng nghiên cứu đặc thù của phép biện chứng duy vật."],
+        [481, 4, "Theo quan điểm của Triết học Mác – Lênin, thế giới không phải là hỗn loạn các đối tượng, mà là hệ thống các:", ["Liên hệ đối tượng", "Khoa học đối tượng", "Luận cứ đối tượng", "Hệ thống đối tượng"], "A", "Thế giới là một chỉnh thể thống nhất, một hệ thống các mối liên hệ qua lại giữa các đối tượng."],
+        [482, 4, "Theo quan điểm của Triết học Mác – Lênin, cơ sở của mối liên hệ là:", ["Tính thống nhất vật chất của thế giới", "Tính hệ thống vật chất của thế giới", "Tính khoa học vật chất của thế giới", "Tính biện chứng vật chất của thế giới"], "A", "Nhờ có tính thống nhất vật chất của thế giới mà các sự vật, hiện tượng mới có cơ sở để liên hệ, tác động và chuyển hóa lẫn nhau."],
+        [483, 4, "Theo quan điểm của Triết học Mác – Lênin, cơ sở của mối liên hệ là:", ["Tính thống nhất vật chất của thế giới", "Tính lịch sử vật chất của thế giới", "Tính toàn diện vật chất của thế giới", "Tính vận động vật chất của thế giới"], "A", "Tính thống nhất vật chất của thế giới là cơ sở khách quan của mối liên hệ phổ biến."],
+        [484, 4, "Theo quan điểm của Triết học Mác – Lênin, cơ sở của mối liên hệ là:", ["Tính thống nhất vật chất của thế giới", "Tính cố định vật chất của thế giới", "Tính bất biến vật chất của thế giới", "Tính biện chứng vật chất của thế giới"], "A", "Mọi sự vật đều là những dạng tồn tại cụ thể của vật chất nên chúng thống nhất và liên hệ phổ biến với nhau."],
+        [485, 4, "Theo quan điểm của Triết học Mác – Lênin, tính chất của mối liên hệ phổ biến gồm có những tính chất nào sau đây:", ["Tính khách quan, tính phổ biến, tính đa dạng, phong phú", "Tính khách quan, tính phổ biến, tính muôn màu muôn vẻ", "Tính khách quan, tính phổ biến, tính thích nghi", "Tính khách quan, tính phổ biến, tính phức tạp"], "A", "Mối liên hệ phổ biến có 3 tính chất cơ bản: tính khách quan, tính phổ biến và tính đa dạng, phong phú."],
+        [486, 4, "Theo quan điểm của Triết học Mác – Lênin, tính chất của mối liên hệ phổ biến gồm có những tính chất nào sau đây:", ["Tính khách quan, tính phổ biến, tính đa dạng, phong phú", "Tính khách quan, tính phổ biến, tính biện chứng", "Tính khách quan, tính phổ biến, tính sáng tạo", "Tính khách quan, tính phổ biến, tính mâu thuẫn"], "A", "Ba tính chất của mối liên hệ phổ biến là: tính khách quan, tính phổ biến và tính đa dạng, phong phú."],
+        [487, 4, "Theo quan điểm của Triết học Mác – Lênin, tính chất của mối liên hệ phổ biến gồm có những tính chất nào sau đây:", ["Tính phổ biến", "Tính toàn diện", "Tính phức tạp", "Tính rộng rãi"], "A", "Tính phổ biến là một trong ba tính chất cơ bản của mối liên hệ phổ biến."],
+        [488, 4, "Theo quan điểm của Triết học Mác – Lênin, tính chất của mối liên hệ phổ biến gồm có những tính chất nào sau đây:", ["Tính đa dạng, phong phú", "Tính chuẩn mực", "Tính tương đối", "Tính hiện thực"], "A", "Tính đa dạng, phong phú là một trong ba tính chất cơ bản của mối liên hệ phổ biến."],
+        [489, 4, "Theo quan điểm của Triết học Mác – Lênin, tính chất của mối liên hệ phổ biến gồm có những tính chất nào sau đây:", ["Tính đa dạng, phong phú", "Tính ngẫu nhiên", "Tính giản đơn", "Tính hợp lý"], "A", "Mối liên hệ trong các lĩnh vực khác nhau có biểu hiện rất đa dạng, phong phú."],
+        [490, 4, "Theo quan điểm của Triết học Mác – Lênin, tính chất của mối liên hệ phổ biến gồm có những tính chất nào sau đây:", ["Tính phổ biến", "Tính logic", "Tính khoa học", "Tính siêu hình"], "A", "Mối liên hệ diễn ra ở mọi sự vật, hiện tượng trong tự nhiên, xã hội và tư duy nên có tính phổ biến."],
+        [491, 4, "Theo quan điểm của Triết học Mác – Lênin, tính chất của mối liên hệ phổ biến gồm có những tính chất nào sau đây:", ["Tính khách quan", "Tính chính trị", "Tính lịch sử", "Tính dân tộc"], "A", "Mối liên hệ là cái vốn có của bản thân sự vật, độc lập với ý thức con người nên có tính khách quan."],
+        [492, 4, "Theo quan điểm của Triết học Mác – Lênin, tính chất của mối liên hệ phổ biến gồm có những tính chất nào sau đây:", ["Tính khách quan", "Tính nguyên tắc", "Tính hỗn hợp", "Tính tuyệt đối"], "A", "Tính khách quan khẳng định mối liên hệ tồn tại tự thân, không phụ thuộc vào ý muốn chủ quan của con người."],
+        [493, 4, "Khi nghiên cứu về mối liên hệ phổ biến của phép biện chứng duy vật, chúng ta có thể khái quát được nguyên tắc nào sau đây:", ["Nguyên tắc toàn diện", "Nguyên tắc lịch sử", "Nguyên tắc tập trung", "Nguyên tắc vận động"], "A", "Từ nguyên lý về mối liên hệ phổ biến, phép biện chứng duy vật rút ra nguyên tắc phương pháp luận là Nguyên tắc toàn diện."],
+        [494, 4, "Khi nghiên cứu về mối liên hệ phổ biến của phép biện chứng duy vật, chúng ta có thể khái quát được nguyên tắc nào sau đây:", ["Nguyên tắc toàn diện", "Nguyên tắc phát triển", "Nguyên tắc tập trung", "Nguyên tắc thống nhất"], "A", "Nguyên tắc toàn diện yêu cầu xem xét sự vật trong tất cả các mặt, các mối liên hệ của nó."],
+        [495, 4, "Theo quan điểm của chủ nghĩa Mác – Lênin đã vạch rõ, thực chất của phát triển là:", ["Sự phát sinh đối tượng mới phù hợp với quy luật tiến hóa và sự diệt vong của đối tượng cũ đã trở nên lỗi thời", "Sự vận động không ngừng của các sự vật hiện tượng trong tự nhiên và xã hội", "Sự thay đổi liên tục giữa cái cũ và cái mới trong xã hội loài người", "Sự tăng lên hoặc giảm xuống của sự vật hiện tượng ở một không gian cụ thể"], "A", "Phát triển là quá trình vận động tiến lên từ thấp đến cao, thực chất là sự nảy sinh cái mới hợp quy luật và sự tiêu vong của cái cũ lỗi thời."],
+        [496, 4, "Theo nguyên lý về sự phát triển của phép biện chứng duy vật, thì đối tượng mới được ra đời của sự phát triển là:", ["Cái phù hợp với khuynh hướng tiến bộ của lịch sử, có tiền đồ rộng lớn", "Cái mới phát sinh từ cái cũ vừa bị mất đi", "Cái tốt đẹp hơn cái cũ trước đó", "Cái phủ định toàn bộ của cái cũ trong xã hội trước đó"], "A", "Cái mới theo nghĩa triết học là cái hợp quy luật, phù hợp với xu hướng tiến bộ của lịch sử và có sức sống, tiền đồ phát triển."],
+        [497, 4, "Theo nguyên lý về sự phát triển của phép biện chứng duy vật, thì đối tượng cũ bị mất đi của sự phát triển là:", ["Cái đã mất vai trò tất yếu lịch sử, ngày càng đi vào xu hướng diệt vong", "Cái mà xã hội xác định không còn giá trị thực tế", "Cái lạc hậu, lỗi thời, có hại cho xã hội loài người", "Gánh nặng của xã hội, làm cho xã hội trì trệ kém phát triển có thể dẫn đến sự diệt vong của thế giới"], "A", "Cái cũ là cái đã hoàn thành vai trò lịch sử của mình, trở nên lỗi thời, cản trở sự phát triển nên tất yếu bị phủ định."],
+        [498, 4, "Khi nghiên cứu về nguyên lý sự phát triển, ai đã nêu lên luận điểm: “... là mối liên hệ nhân quả của sự vận động tiến lên từ thấp đến cao thông qua những sự vận động chữ chi và bước thụt lùi tạm thời...”:", ["Ph. Ăngghen", "C. Mác", "V.I. Lênin", "Cantơ"], "A", "Ph. Ăngghen đã chỉ rõ con đường của sự phát triển không phải là đường thẳng tắp mà là đường xoáy ốc với những bước quanh co, thụt lùi tạm thời."],
+        [499, 4, "Khi nghiên cứu về nguyên lý sự phát triển, ai đã nêu lên luận điểm: “... là mối liên hệ nhân quả của sự vận động tiến lên từ thấp đến cao thông qua những sự vận động chữ chi và bước thụt lùi tạm thời...”:", ["Ph. Ăngghen", "C. Mác", "Phoiơbắc", "Đêmôcrít"], "A", "Luận điểm này thuộc về Ph. Ăngghen khi phân tích tính chất quanh co, phức tạp của sự phát triển."],
+        [500, 4, "Khi nghiên cứu về nguyên lý về sự phát triển của phép biện chứng duy vật, ai đã nêu lên quan điểm “hoàn bị nhất, sâu sắc nhất và không phiến diện”:", ["V.I. Lênin", "Ph. Ăngghen", "C. Mác", "Phoiơbắc"], "A", "V.I. Lênin đánh giá phép biện chứng duy vật là học thuyết về sự phát triển 'hoàn bị nhất, sâu sắc nhất và không phiến diện'."],
+        [501, 4, "Khi nghiên cứu về nguyên lý về sự phát triển của phép biện chứng duy vật, ai đã nêu lên quan điểm “hoàn bị nhất, sâu sắc nhất và không phiến diện”:", ["V.I. Lênin", "C. Mác - Ph. Ăngghen", "Hêghen", "Cantơ"], "A", "Đây là nhận định kinh điển của V.I. Lênin về học thuyết phát triển của chủ nghĩa Mác."],
+        [502, 4, "Theo quan điểm của các nhà kinh điển của chủ nghĩa Mác, nguyên lý về sự phát triển có bao nhiêu tính chất cơ bản:", ["Hai", "Ba", "Bốn", "Năm"], "C", "Nguyên lý về sự phát triển có 4 tính chất cơ bản: (1) Tính khách quan; (2) Tính phổ biến; (3) Tính đa dạng, phong phú; và (4) Tính kế thừa."],
+        [503, 4, "Theo quan điểm của các nhà kinh điển của chủ nghĩa Mác, nguyên lý về sự phát triển có tính chất cơ bản nào sau đây:", ["Tính khách quan", "Tính chủ quan", "Tính liên hệ", "Tính chủ động"], "A", "Tính khách quan là một trong bốn tính chất cơ bản của sự phát triển."],
+        [504, 4, "Theo quan điểm của các nhà kinh điển của chủ nghĩa Mác, nguyên lý về sự phát triển có tính chất cơ bản nào sau đây:", ["Tính phổ biến", "Tính logic", "Tính biện chứng", "Tính khoa học"], "A", "Sự phát triển diễn ra trong mọi lĩnh vực tự nhiên, xã hội và tư duy nên có tính phổ biến."],
+        [505, 4, "Theo quan điểm của các nhà kinh điển của chủ nghĩa Mác, nguyên lý về sự phát triển có tính chất cơ bản nào sau đây:", ["Tính phổ biến", "Tính liên tục", "Tính phủ định", "Tính biện chứng"], "A", "Tính phổ biến là một trong 4 tính chất cơ bản của nguyên lý về sự phát triển."],
+        [506, 4, "Theo quan điểm của các nhà kinh điển của chủ nghĩa Mác, nguyên lý về sự phát triển có tính chất cơ bản nào sau đây:", ["Tính đa dạng, phong phú", "Tính tuyệt đối", "Tính tương đối", "Tính quy luật"], "A", "Mỗi sự vật, hiện tượng có quá trình phát triển khác nhau tùy điều kiện cụ thể nên mang tính đa dạng, phong phú."],
+        [507, 4, "Theo quan điểm của các nhà kinh điển của chủ nghĩa Mác, nguyên lý về sự phát triển có tính chất cơ bản nào sau đây:", ["Tính kế thừa", "Tính khoa học", "Tính liên tục", "Tính thống nhất"], "A", "Tính kế thừa là đặc trưng quan trọng của sự phát triển biện chứng (cái mới giữ lại nhân tố hợp lý của cái cũ)."],
+        [508, 4, "Nguyên lý về sự phát triển của chủ nghĩa Mác - Lênin đã chỉ ra phát triển có tính khách quan được thể hiện ở:", ["Nguồn gốc của nó nằm trong chính bản thân sự vật, hiện tượng chứ không phải do tác động từ bên ngoài", "Nguồn gốc của nó nằm trong chính bản thân sự vật và do tác động từ bên ngoài của thế giới khách quan làm sự vật biến đổi", "Nguồn gốc của sự phát triển là kết quả do sự tự thân vận động ở sự vật hiện tượng có phần phụ thuộc vào ý muốn của con người", "Nguồn gốc của nó nằm trong chính bản thân sự vật, hiện tượng và phụ thuộc trực tiếp vào ý muốn của con người"], "A", "Tính khách quan của sự phát triển nghĩa là nguồn gốc phát triển nằm ngay trong mâu thuẫn nội tại của bản thân sự vật, không phụ thuộc ý muốn chủ quan."],
+        [509, 4, "Nguyên lý về sự phát triển của chủ nghĩa Mác - Lênin đã chỉ ra phát triển có tính khách quan được thể hiện ở:", ["Không phụ thuộc vào ý thích, ý muốn chủ quan của con người", "Về cơ bản là phụ thuộc vào ý thích, ý muốn chủ quan của con người", "Phụ thuộc hoàn toàn vào ý muốn chủ quan của con người, vì con người luôn muốn giới tự nhiên phục vụ cho mình", "Một phần phụ thuộc vào ý thích của con người, phần còn lại là do sự tự biến đổi của sự vật, hiện tượng"], "A", "Sự phát triển diễn ra theo quy luật khách quan vốn có, hoàn toàn không phụ thuộc vào ý thích hay ý muốn chủ quan của con người."],
+        [510, 4, "Theo quan điểm của Triết học Mác - Lênin, nguyên lý của sự phát triển có tính kế thừa được thể hiện ở:", ["Sự vật, hiện tượng mới ra đời không thể là sự phủ định tuyệt đối, phủ định sạch trơn, đoạn tuyệt một cách siêu hình đối với sự vật, hiện tượng cũ", "Sự vật, hiện tượng mới ra đời là sự phủ định tuyệt đối, phủ định sạch trơn, đoạn tuyệt một cách siêu hình đối với sự vật, hiện tượng cũ", "Sự vật, hiện tượng mới ra đời là sự phủ định tuyệt đối đối với sự vật, hiện tượng cũ và phụ thuộc ở ý thức của con người", "Sự vật, hiện tượng mới ra đời không thể là sự phủ định tuyệt đối, phủ định sạch trơn, đoạn tuyệt một cách siêu hình đối với sự vật, hiện tượng cũ, nhưng do con người quyết định tác động đến sự phát triển"], "A", "Tính kế thừa bác bỏ lối phủ định sạch trơn siêu hình; cái mới ra đời trên cơ sở giữ lại, cải tạo những hạt nhân hợp lý của cái cũ."],
+        [511, 4, "Theo quan điểm của chủ nghĩa Mác – Lênin, khi nghiên cứu nguyên lý về sự phát triển sẽ giúp chúng ta nhận thức được rằng, muốn nắm được bản chất, khuynh hướng phát triển của sự vật, hiện tượng thì phải tuân thủ nguyên tắc:", ["Phát triển", "Toàn diện", "Lịch sử", "Logic"], "A", "Từ nguyên lý về sự phát triển, phép biện chứng duy vật rút ra nguyên tắc phương pháp luận là Nguyên tắc phát triển."],
+        [512, 4, "Theo quan điểm của chủ nghĩa Mác – Lênin, khi nghiên cứu nguyên lý về sự phát triển sẽ giúp chúng ta nhận thức được rằng, muốn nắm được bản chất, khuynh hướng phát triển của sự vật, hiện tượng thì phải tuân thủ nguyên tắc, nguyên tắc này yêu cầu:", ["Đặt đối tượng vào sự vận động, phát hiện xu hướng biến đổi của nó để không chỉ nhận thức nó ở trạng thái hiện tại, mà còn dự báo được khuynh hướng phát triển của nó trong tương lai", "Chúng ta cần đặt sự vật hiện tượng trong mối quan hệ độc lập tách biệt với các sự vật hiện tượng khác để xem xét khuynh hướng sự vật hiện tượng đó", "Đặt đối tượng vào sự phát triển đi lên để chủ yếu xem xét, dự báo khuynh hướng phát triển của nó trong tương lai", "Xác định được khuynh hướng của sự phát triển là do tác động của con người để sự vật đó biến đổi và đáp ứng theo đúng ý muốn của con người"], "A", "Nguyên tắc phát triển đòi hỏi xem xét sự vật trong sự vận động không ngừng, thấy được hiện tại và dự báo được xu hướng phát triển tương lai."],
+        [513, 4, "Theo quan điểm của chủ nghĩa Mác – Lênin, khi nghiên cứu nguyên lý về sự phát triển sẽ giúp chúng ta nhận thức được rằng, muốn nắm được bản chất, khuynh hướng phát triển của sự vật, hiện tượng thì phải tuân thủ nguyên tắc, nguyên tắc này yêu cầu:", ["Cần nhận thức phát triển là một quá trình trải qua nhiều giai đoạn, mỗi giai đoạn có đặc điểm, tính chất, hình thức khác nhau nên cần tìm hình thức, phương pháp tác động phù hợp để thúc đẩy hoặc kìm hãm sự phát triển đó", "Cần nhận thức phát triển là một quá trình quanh co phức tạp, là những cơn đau đẻ kéo dài", "Cần nhận thức phát triển là quá trình liên tục của giới tự nhiên, xã hội và tư duy", "Cần nhận thức và hiểu được quy luật của sự vận động và phát triển là chính bên trong sự vật hiện tượng dưới tác động của xã hội loài người"], "A", "Vì sự phát triển trải qua nhiều giai đoạn với đặc điểm khác nhau, nên thực tiễn cần có phương pháp tác động phù hợp với từng giai đoạn."],
+        [514, 4, "Theo quan điểm của chủ nghĩa Mác – Lênin, khi nghiên cứu nguyên lý về sự phát triển sẽ giúp chúng ta nhận thức được rằng, muốn nắm được bản chất, khuynh hướng phát triển của sự vật, hiện tượng thì phải tuân thủ nguyên tắc, nguyên tắc này yêu cầu:", ["Biết kế thừa các yếu tố tích cực từ đối tượng cũ và phát triển sáng tạo chúng trong điều kiện mới", "Kế thừa các yếu tố tiêu cực lẫn tích cực từ đối tượng cũ và phát triển sáng tạo chúng trong điều kiện mới", "Kế thừa và tôn trọng các nội dung của sự vật hiện tượng cũ, phát triển phải đảm bảo giữ được bản chất của sự vật dù trong điều kiện mới", "Nắm bắt quy luật của sự vận động và tích cực tác động làm thay đổi sự vật hiện tượng cũ"], "A", "Nguyên tắc phát triển yêu cầu kế thừa có chọn lọc những yếu tố tích cực của cái cũ và phát triển sáng tạo trong hoàn cảnh mới."],
+        [515, 4, "Muốn nắm được bản chất, khuynh hướng phát triển của đối tượng nghiên cứu cần “phải xem xét sự vật trong sự phát triển, trong 'sự tự vận động' (...), trong sự biến đổi của nó”, quan điểm trên là của:", ["V.I. Lênin", "Phoiơbắc", "Cantơ", "C. Mác - Ph. Ăngghen"], "A", "Đây là yêu cầu phương pháp luận nổi tiếng của V.I. Lênin trong tác phẩm 'Lại bàn về Công đoàn...'."],
+        [516, 4, "Theo quan điểm của Triết học Mác – Lênin, phạm trù triết học là:", ["Hình thức hoạt động trí óc phổ biến của con người, là những mô hình tư tưởng phản ánh những thuộc tính và mối liên hệ vốn có ở tất cả các đối tượng hiện thực", "Hình thức hoạt động phổ biến của con người, là những mô hình tư tưởng phản ánh những thuộc tính và mối liên hệ vốn có ở tất cả các đối tượng hiện thực", "Hình thức hoạt động phổ biến chung nhất của con người, là những mô hình vốn có ở tất cả các đối tượng hiện thực", "Hình thức hoạt động tư duy phổ biến và chung nhất của con người, là những hoạt động nhằm điều chỉnh tự nhiên, xã hội và tư duy"], "A", "Phạm trù triết học là hình thức hoạt động trí óc phổ biến của con người, là những mô hình tư tưởng phản ánh những thuộc tính và mối liên hệ chung nhất."],
+        [517, 4, "Điền vào chỗ trống: “Phạm trù triết học là hình thức hoạt động ...(1)... phổ biến của con người, là những mô hình tư tưởng phản ánh những ...(2)... và mối liên hệ vốn có ở tất cả các đối tượng hiện thực”:", ["Trí óc - thuộc tính", "Trí tuệ - tính chất", "Tư duy - hành động", "Tư duy - đối tượng"], "A", "Định nghĩa chính xác trong giáo trình Triết học Mác - Lênin: 'hoạt động trí óc phổ biến... phản ánh những thuộc tính và mối liên hệ vốn có...'."],
+        [518, 4, "Luận điểm: “... những khái niệm của con người không bất động, mà luôn luôn vận động, chuyển hóa từ cái nọ sang cái kia; không như vậy chúng không phản ánh đời sống sinh động”, là của:", ["V.I. Lênin", "C. Mác - Ph. Ăngghen", "J. Xtalin", "Phoiơbắc"], "A", "V.I. Lênin viết câu này trong 'Bút ký triết học' để nhấn mạnh tính linh hoạt, biện chứng của các khái niệm và phạm trù."],
+        [519, 4, "Điền vào chỗ trống luận điểm của V.I. Lênin: “Những khái niệm của con người không bất động, mà luôn luôn ...(1)..., chuyển hóa từ cái nọ sang cái kia; không như vậy chúng không phản ánh đời sống ...(2)...”:", ["Vận động - sinh động", "Phát triển - hiện thực", "Vận động - hiện thực", "Phát triển - sinh động"], "A", "Từ cần điền theo nguyên văn của V.I. Lênin là 'vận động' và 'sinh động'."],
+        [520, 4, "Theo quan điểm của triết học Mác – Lênin, sự xuất hiện của các cặp phạm trù có nguồn gốc từ:", ["Sự phát triển của tiến trình nhận thức", "Sự phát triển của con người", "Sự phát triển của thế giới", "Sự phát triển của xã hội"], "A", "Các phạm trù và cặp phạm trù hình thành và hoàn thiện cùng với sự phát triển của tiến trình nhận thức và thực tiễn của nhân loại."],
+        [521, 4, "Theo quan điểm của triết học Mác – Lênin, tính cặp đôi của các phạm trù thể hiện sự phản ánh biện chứng giữa:", ["Tính thống nhất và đấu tranh giữa các mặt đối lập của thế giới khách quan", "Tính đa dạng và phức tạp của sự vật hiện tượng trong thế giới khách quan", "Tính khách quan và phổ biến của sự vật hiện tượng trong thế giới khách quan", "Tính khách quan và lịch sử của sự vật hiện tượng trong thế giới khách quan"], "A", "Mỗi cặp phạm trù (như bản chất - hiện tượng, nội dung - hình thức...) phản ánh sự thống nhất và đấu tranh giữa hai mặt đối lập trong thế giới khách quan."],
+        [522, 4, "Theo quan điểm của triết học Mác – Lênin, các cặp phạm trù nào sau đây là cơ sở phương pháp luận của các phương pháp phân tích, tổng hợp; diễn dịch và quy nạp; khái quát hóa, trừu tượng hóa để nhận thức được toàn bộ các mối liên hệ theo hệ thống:", ["Cái chung – cái riêng; tất nhiên – ngẫu nhiên; bản chất - hiện tượng", "Nguyên nhân – kết quả; khả năng – hiện thực", "Cái chung - cái riêng; nội dung – hình thức; khả năng – hiện thực", "Tất nhiên – ngẫu nhiên; nguyên nhân – kết quả"], "A", "Các cặp phạm trù Cái chung – cái riêng, Tất nhiên – ngẫu nhiên, Bản chất – hiện tượng là cơ sở trực tiếp cho các phương pháp tư duy phân tích, tổng hợp, diễn dịch, quy nạp."],
+        [523, 4, "Theo quan điểm của triết học Mác – Lênin, các cặp phạm trù nào sau đây là cơ sở phương pháp luận chỉ ra các mối liên hệ và sự phát triển của sự vật, hiện tượng như những quá trình tự nhiên:", ["Nguyên nhân – kết quả; khả năng – hiện thực", "Cái chung – cái riêng; nội dung – hình thức", "Nguyên nhân – kết quả; bản chất – hiện tượng", "Tất nhiên – ngẫu nhiên; nguyên nhân – kết quả"], "A", "Cặp phạm trù Nguyên nhân – kết quả và Khả năng – hiện thực giúp nhận thức sự vận động, chuyển hóa và phát triển của sự vật như một quá trình tự nhiên."],
+        [524, 4, "Theo quan điểm của triết học Mác – Lênin, cặp phạm trù nào sau đây là cơ sở phương pháp luận nắm bắt các hình thức tồn tại hoặc biểu hiện của đối tượng trong sự phụ thuộc vào nội dung, phản ánh tính đa dạng của các phương pháp nhận thức và thực tiễn:", ["Nội dung – hình thức", "Nguyên nhân – kết quả", "Tất nhiên – ngẫu nhiên", "Bản chất – hiện tượng"], "A", "Cặp phạm trù Nội dung – hình thức là cơ sở phương pháp luận để nắm bắt mối quan hệ giữa nội dung bên trong và hình thức biểu hiện của đối tượng."],
+        [525, 4, "Theo quan điểm của triết học Mác – Lênin, cặp phạm trù nào sau đây là cơ sở phương pháp luận nắm bắt các hình thức tồn tại hoặc biểu hiện của đối tượng trong sự phụ thuộc vào nội dung, phản ánh tính đa dạng của các phương pháp nhận thức và thực tiễn:", ["Nội dung – hình thức", "Cái chung - cái riêng", "Khả năng – hiện thực", "Nguyên nhân – kết quả"], "A", "Tương tự câu 524, cơ sở phương pháp luận để xem xét sự phụ thuộc của hình thức vào nội dung chính là cặp phạm trù Nội dung – hình thức."],
+        [526, 4, "Luận điểm: “Quy luật nắm lấy cái gì là yên tĩnh – chính vì vậy mà quy luật, mọi quy luật đều chật hẹp, không đầy đủ, gần đúng” là của V.I. Lênin đã được ông đề cập trong tác phẩm nào sau đây:", ["Bút ký triết học", "Phê phán cương lĩnh Gôta", "Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước", "Tuyên ngôn Đảng Cộng sản"], "A", "V.I. Lênin viết luận điểm này trong tác phẩm 'Bút ký triết học' (các tác phẩm B, C, D là của C. Mác và Ph. Ăngghen)."],
+        [527, 4, "Theo quan điểm của Triết học Mác – Lênin, cái riêng là:", ["Là phạm trù triết học dùng để chỉ một sự vật, một hiện tượng nhất định", "Là phạm trù triết học dùng để chỉ các mặt, các đặc điểm chỉ vốn có ở một sự vật hiện tượng nào đó không lặp lại ở sự vật hiện tượng nào khác", "Là phạm trù triết học dùng để chỉ những mặt, những thuộc tính không những có ở một sự vật, một hiện tượng nào đó, mà còn lặp lại trong nhiều sự vật hiện tượng khác nữa", "Là phạm trù triết học dùng để chỉ nhiều sự vật hiện tượng nhất định"], "A", "Cái riêng chỉ một sự vật, một hiện tượng nhất định (phương án B là cái đơn nhất, phương án C là cái chung)."],
+        [528, 4, "Theo quan điểm của Triết học Mác – Lênin, cái chung là:", ["Là phạm trù triết học dùng để chỉ những mặt, những thuộc tính không những có ở một sự vật, một hiện tượng nào đó, mà còn lặp lại trong nhiều sự vật hiện tượng khác nữa", "Là phạm trù triết học dùng để chỉ một mặt, một thuộc tính nào đó không những có ở một sự vật, một hiện tượng nào đó, mà còn lặp lại trong nhiều sự vật hiện tượng khác nữa", "Là phạm trù triết học dùng để chỉ các mặt, các đặc điểm chỉ vốn có ở một sự vật hiện tượng nào đó không lặp lại ở sự vật hiện tượng nào khác", "Là phạm trù triết học dùng để chỉ một sự vật, một hiện tượng nhất định"], "A", "Cái chung chỉ 'những mặt, những thuộc tính' (số nhiều) lặp lại ở nhiều sự vật, hiện tượng khác nhau."],
+        [529, 4, "Điền cụm từ thích hợp vào chỗ trống của câu sau để được định nghĩa khái niệm ngẫu nhiên: “Ngẫu nhiên là cái không do ...(1)... kết cấu vật chất quyết định, mà do ...(2)... quyết định”:", ["Nguyên nhân/ hoàn cảnh bên ngoài", "Mối liên hệ bản chất bên trong/ nhân tố bên ngoài", "Mối liên hệ bên ngoài/ mối liên hệ bên trong", "Không có phương án nào đúng"], "B", "Định nghĩa đầy đủ: 'Ngẫu nhiên là phạm trù triết học dùng để chỉ cái không do mối liên hệ bản chất bên trong kết cấu vật chất quyết định, mà do các nhân tố bên ngoài, do sự ngẫu hợp của nhiều hoàn cảnh bên ngoài quyết định'."],
+
+        // ================= BÀI 5: LÝ LUẬN NHẬN THỨC (530 - 618) =================
+        [530, 5, "Trong triết học, lý luận nhận thức nghiên cứu:", ["Bản chất của nhận thức", "Bản chất của vật chất", "Không gian và thời gian", "Vật chất và ý thức"], "A", "Lý luận nhận thức nghiên cứu bản chất của nhận thức, các giai đoạn, hình thức và con đường đạt tới chân lý."],
+        [531, 5, "Trong triết học, lý luận nhận thức nghiên cứu:", ["Con đường để đạt chân lý", "Bản chất của vật chất", "Không gian và thời gian", "Vật chất và ý thức"], "A", "Bên cạnh bản chất của nhận thức, lý luận nhận thức giải đáp câu hỏi con người nhận thức thế giới bằng con đường nào để đạt tới chân lý."],
+        [532, 5, "Trong triết học, lý luận nhận thức là khía cạnh thứ hai của vấn đề cơ bản của triết học, tức là nó:", ["Giải quyết mối quan hệ của tri thức, của tư duy con người đối với hiện thực xung quanh", "Trả lời cho câu hỏi giữa vật chất và ý thức, cái nào có trước, cái nào có sau, cái nào quyết định cái nào?", "Trả lời cho câu hỏi nguồn gốc của ý thức là gì?", "Giải đáp được bản chất của thế giới"], "A", "Mặt thứ hai của vấn đề cơ bản của triết học (mặt nhận thức luận) giải quyết mối quan hệ giữa tư duy của con người với tồn tại, xem con người có khả năng nhận thức được thế giới hay không."],
+        [533, 5, "Trong triết học, lý luận nhận thức phải giải quyết mối quan hệ của:", ["Tri thức, tư duy con người đối với hiện thực xung quanh", "Nhận thức kinh nghiệm và nhận thức khoa học", "Vật chất và ý thức", "Nhận thức cảm tính và nhận thức lý tính"], "A", "Nhiệm vụ trung tâm của lý luận nhận thức là giải quyết mối quan hệ giữa tri thức, tư duy của chủ thể với hiện thực khách quan xung quanh."],
+        [534, 5, "Quan điểm của chủ nghĩa duy tâm khách quan về nhận thức thì:", ["Nhận thức là quá trình tự ý thức (tự nhận thức) của tinh thần thế giới", "Nhận thức không phải là sự phản ánh thế giới khách quan bởi con người mà chỉ là sự phản ánh trạng thái chủ quan của con người", "Con người không thể nhận thức được bản chất của thế giới", "Nhận thức chỉ như một sự phản ánh không có quá trình vận động, biến đổi"], "A", "Chủ nghĩa duy tâm khách quan (như Hêghen) coi nhận thức của con người thực chất là quá trình 'Tinh thần thế giới' tự nhận thức lại chính mình."],
+        [535, 5, "Nhận thức không phải là sự phản ánh thế giới khách quan bởi con người mà chỉ là sự phản ánh trạng thái chủ quan của con người, đây là quan điểm của trường phái triết học:", ["Chủ nghĩa duy tâm chủ quan", "Chủ nghĩa duy tâm khách quan", "Chủ nghĩa duy vật trước C. Mác", "Chủ nghĩa hoài nghi"], "A", "Chủ nghĩa duy tâm chủ quan phủ nhận sự tồn tại khách quan của thế giới bên ngoài, coi nhận thức chỉ là sự phản ánh cảm giác, trạng thái chủ quan của cá nhân."],
+        [536, 5, "Nhận thức chỉ như một sự phản ánh thụ động, giản đơn, không có quá trình vận động, biến đổi, nảy sinh mâu thuẫn và giải quyết mâu thuẫn, không phải là quá trình biện chứng. Đây là quan điểm của trường phái triết học:", ["Chủ nghĩa duy vật trước C. Mác", "Chủ nghĩa duy tâm khách quan", "Chủ nghĩa duy tâm chủ quan", "Chủ nghĩa hoài nghi"], "A", "Hạn chế lớn nhất của chủ nghĩa duy vật siêu hình trước C. Mác là coi nhận thức chỉ như sự phản ánh trực quan, thụ động giống như cái gương soi, chưa thấy vai trò của thực tiễn và tính biện chứng."],
+        [537, 5, "Quan điểm của chủ nghĩa hoài nghi về nhận thức thì:", ["Nghi ngờ khả năng nhận thức của con người, thậm chí có người nghi ngờ cả bản thân sự tồn tại của thế giới", "Nhận thức là quá trình tự ý thức (tự nhận thức) của tinh thần thế giới", "Nhận thức chỉ như một sự phản ánh không phải là quá trình biện chứng", "Nhận thức chỉ như một sự phản ánh thụ động, giản đơn"], "A", "Chủ nghĩa hoài nghi (bất khả tri luận) nghi ngờ tính xác thực của tri thức và khả năng nhận thức bản chất thế giới của con người."],
+        [538, 5, "Quan điểm của chủ nghĩa duy vật trước C. Mác về nhận thức thì:", ["Nhận thức chỉ như một sự phản ánh không có quá trình vận động, biến đổi", "Nhận thức không phải là sự phản ánh thế giới khách quan bởi con người mà chỉ là sự phản ánh trạng thái chủ quan của con người", "Nhận thức là quá trình tự ý thức (tự nhận thức) của tinh thần thế giới", "Nghi ngờ khả năng nhận thức của con người"], "A", "Chủ nghĩa duy vật trước C. Mác mang tính siêu hình nên nhìn nhận quá trình nhận thức một cách tĩnh tại, không có sự vận động, biến đổi biện chứng."],
+        [539, 5, "Quan điểm của chủ nghĩa duy vật trước C. Mác về nhận thức thì:", ["Nhận thức chỉ như một sự phản ánh không phải là quá trình biện chứng", "Nhận thức không phải là sự phản ánh thế giới khách quan bởi con người mà chỉ là sự phản ánh trạng thái chủ quan của con người", "Nhận thức là quá trình tự ý thức (tự nhận thức) của tinh thần thế giới", "Nghi ngờ khả năng nhận thức của con người"], "A", "Do thiếu phương pháp tư duy biện chứng, chủ nghĩa duy vật cũ xem sự phản ánh nhận thức chỉ là sự sao chép máy móc, không phải quá trình biện chứng."],
+        [540, 5, "Một trong những nguyên tắc xây dựng lý luận nhận thức chủ nghĩa duy vật biện chứng là:", ["Thừa nhận thế giới vật chất tồn tại khách quan bên ngoài và độc lập với ý thức con người", "Nhận thức là quá trình phản ánh hiện thực khách quan giống như sự phản ánh vật lý của cái gương", "Nhận thức chỉ như một sự phản ánh thụ động, giản đơn, không có quá trình vận động, biến đổi", "Nhận thức chính là quá trình tự ý thức của tinh thần thế giới"], "A", "Nguyên tắc đầu tiên, nền tảng của lý luận nhận thức duy vật biện chứng là thừa nhận thế giới vật chất tồn tại khách quan, độc lập với ý thức con người."],
+        [541, 5, "Một trong những nguyên tắc xây dựng lý luận nhận thức chủ nghĩa duy vật biện chứng là:", ["Thực tiễn làm tiêu chuẩn để kiểm tra hình ảnh đúng, hình ảnh sai của cảm giác, ý thức nói chung", "Nhận thức là quá trình phản ánh hiện thực khách quan giống như sự phản ánh vật lý của cái gương", "Nhận thức chỉ như một sự phản ánh thụ động, giản đơn, không có quá trình vận động, biến đổi", "Nhận thức chính là quá trình tự ý thức của tinh thần thế giới"], "A", "Đưa phạm trù thực tiễn vào lý luận nhận thức và coi thực tiễn là tiêu chuẩn kiểm tra chân lý là bước ngoặt cách mạng của triết học Mác - Lênin."],
+        [542, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng thì nhận thức là:", ["Quá trình biện chứng có vận động và phát triển", "Quá trình phản ánh hiện thực khách quan giống như sự phản ánh vật lý của cái gương", "Một sự phản ánh thụ động, giản đơn, không có quá trình vận động, biến đổi", "Quá trình tự ý thức của tinh thần thế giới"], "A", "Chủ nghĩa duy vật biện chứng khẳng định nhận thức là một quá trình phản ánh tích cực, tự giác, sáng tạo và biện chứng (đi từ chưa biết đến biết, từ biết ít đến biết nhiều)."],
+        [543, 5, "Triết học Mác – Lênin cho rằng đối tượng của nhận thức là:", ["Thế giới khách quan", "Tinh thần thế giới", "Trạng thái chủ quan của con người", "Xã hội loài người"], "A", "Đối tượng (khách thể) của nhận thức là thế giới vật chất khách quan tồn tại độc lập với ý thức của chủ thể nhận thức."],
+        [544, 5, "“Dứt khoát là không có và không thể có bất kỳ sự khác nhau nào về nguyên tắc giữa ...(1)... Chỉ có sự khác nhau giữa cái đã được nhận thức và cái chưa được nhận thức”. Hoàn thiện câu trên của V.I. Lênin:", ["Hiện tượng và vật tự nó", "Vật tự nó và vật cho ta", "Khách quan và chủ quan", "Chủ thể và khách thể"], "A", "Trong tác phẩm 'Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán', V.I. Lênin phê phán thuyết bất khả tri của Cantơ và khẳng định không có ranh giới không thể vượt qua giữa hiện tượng và vật tự nó."],
+        [545, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng thì trong quá trình nhận thức của con người luôn luôn nảy sinh quan hệ biện chứng giữa:", ["Nhận thức thông thường và nhận thức khoa học", "Nhận thức thông thường và kinh nghiệm", "Nhận thức lý luận và nhận thức khoa học", "Nhận thức của tinh thần thế giới và nhận thức lý luận"], "A", "Trong quá trình nhận thức, giữa nhận thức thông thường (nảy sinh tự phát hàng ngày) và nhận thức khoa học (tự giác, có hệ thống) luôn có mối quan hệ biện chứng, bổ sung cho nhau."],
+        [546, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng thì kết quả của nhận thức kinh nghiệm là:", ["Những tri thức kinh nghiệm thông thường hoặc tri thức thực nghiệm khoa học", "Những khái niệm, phán đoán, suy luận", "Những giả thuyết, suy lý khoa học", "Tìm ra mối liên hệ bản chất, tất nhiên, mang tính quy luật của đối tượng nghiên cứu"], "A", "Nhận thức kinh nghiệm dựa trên sự quan sát trực tiếp và thí nghiệm, tạo ra các tri thức kinh nghiệm thông thường hoặc tri thức thực nghiệm khoa học."],
+        [547, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng thì nhận thức thông thường là:", ["Nhận thức được hình thành một cách tự phát, trực tiếp trong hoạt động hàng ngày của con người", "Nhận thức sự vật, hiện tượng một cách gián tiếp dựa trên các hình thức tư duy trừu tượng như khái niệm, phán đoán, suy luận để khái quát tính bản chất, quy luật, tính tất yếu của các sự vật, hiện tượng", "Nhận thức được hình thành chủ động, tự giác của chủ thể", "Nhận thức phản ánh những mối liên hệ bản chất, tất nhiên, mang tính quy luật của đối tượng nghiên cứu"], "A", "Nhận thức thông thường là loại nhận thức được hình thành một cách tự phát, trực tiếp từ trong hoạt động hàng ngày của con người."],
+        [548, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng về nhận thức thì chủ thể nhận thức là:", ["Con người", "Giai cấp công nhân", "Công nhân, nông dân", "Giai cấp lãnh đạo"], "A", "Chủ thể nhận thức là con người hiện thực, đang sống, đang hoạt động thực tiễn và nhận thức trong những điều kiện lịch sử - xã hội cụ thể."],
+        [549, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng về nhận thức thì khách thể nhận thức là:", ["Một bộ phận của hiện thực khách quan", "Toàn bộ hiện thực khách quan", "Tinh thần thế giới", "Ý niệm tuyệt đối"], "A", "Khách thể nhận thức không đồng nhất với toàn bộ hiện thực khách quan, mà chỉ là một bộ phận, một lĩnh vực của hiện thực khách quan nằm trong phạm vi hoạt động nhận thức của con người."],
+        [550, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng về nhận thức thì khách thể nhận thức:", ["Có tính lịch sử - xã hội", "Là toàn bộ hiện thực khách quan", "Là tinh thần thế giới", "Mọi thời đại đều như nhau"], "A", "Phạm vi của khách thể nhận thức mở rộng hay thu hẹp phụ thuộc vào trình độ thực tiễn và khoa học của từng thời đại nên mang tính lịch sử - xã hội."],
+        [551, 5, "Các nhà triết học duy tâm cho rằng hoạt động thực tiễn là:", ["Hoạt động nhận thức", "Hoạt động sản xuất vật chất", "Hoạt động chính trị - xã hội", "Hoạt động thực nghiệm khoa học"], "A", "Triết học duy tâm đồng nhất hoạt động thực tiễn với hoạt động tinh thần, hoạt động nhận thức thuần túy của ý thức."],
+        [552, 5, "Các nhà triết học duy tâm cho rằng hoạt động thực tiễn là:", ["Hoạt động của tinh thần nói chung", "Hoạt động sản xuất vật chất", "Hoạt động chính trị - xã hội", "Hoạt động thực nghiệm khoa học"], "A", "Các nhà duy tâm (như Hêghen) chỉ coi hoạt động tinh thần, tư duy lý luận mới là hoạt động thực tiễn chân chính."],
+        [553, 5, "Theo chủ nghĩa duy vật biện chứng, một trong những đặc trưng của thực tiễn là:", ["Thực tiễn không phải toàn bộ hoạt động của con người mà chỉ là những hoạt động vật chất - cảm tính", "Thực tiễn là hoạt động nhận thức, hoạt động của ý thức", "Thực tiễn là hoạt động thụ động nhằm thích nghi với hoàn cảnh", "Thực tiễn là hoạt động của tinh thần nói chung"], "A", "Đặc trưng thứ nhất của thực tiễn là hoạt động vật chất - cảm tính (con người sử dụng công cụ vật chất tác động vào thế giới vật chất)."],
+        [554, 5, "Theo chủ nghĩa duy vật biện chứng, một trong những đặc trưng của thực tiễn là:", ["Thực tiễn là những hoạt động mang tính lịch sử - xã hội của con người", "Thực tiễn là hoạt động nhận thức, hoạt động của ý thức", "Thực tiễn là hoạt động thụ động nhằm thích nghi với hoàn cảnh", "Thực tiễn là hoạt động của tinh thần nói chung"], "A", "Đặc trưng thứ hai của thực tiễn là tính lịch sử - xã hội (chỉ diễn ra trong xã hội và biến đổi theo từng giai đoạn lịch sử)."],
+        [555, 5, "Theo chủ nghĩa duy vật biện chứng, hoạt động thực tiễn là những hoạt động mang tính lịch sử - xã hội của con người nghĩa là:", ["Hoạt động thực tiễn luôn bị giới hạn bởi những điều kiện lịch sử - xã hội cụ thể", "Thực tiễn là hoạt động có tính tự giác cao của con người", "Hoạt động thực tiễn không thay đổi trong những giai đoạn lịch sử khác nhau", "Thực tiễn là hoạt động xã hội của mọi sinh vật"], "A", "Tính lịch sử - xã hội của thực tiễn thể hiện ở chỗ phương thức và trình độ thực tiễn luôn chịu sự quy định và giới hạn bởi điều kiện lịch sử - xã hội cụ thể."],
+        [556, 5, "Theo chủ nghĩa duy vật biện chứng, mục đích của hoạt động thực tiễn được nảy sinh từ:", ["Nhu cầu và lợi ích", "Vật tự nó và vật cho ta", "Ý niệm tuyệt đối", "Tinh thần thế giới"], "A", "Hoạt động thực tiễn có tính mục đích nhằm cải tạo tự nhiên và xã hội; mục đích đó nảy sinh từ chính nhu cầu và lợi ích thực tế của con người."],
+        [557, 5, "Theo chủ nghĩa duy vật biện chứng, kết quả của hoạt động thực tiễn phụ thuộc vào nhiều nhân tố nhưng trước hết là phụ thuộc vào:", ["Mục đích và phương tiện thực hiện mục đích", "Ý muốn chủ quan của con người", "Sự sắp đặt của tinh thần thế giới", "Ý chí của giai cấp thống trị"], "A", "Hiệu quả của hoạt động thực tiễn trước hết phụ thuộc vào tính đúng đắn của mục đích đặt ra và công cụ, phương tiện vật chất dùng để thực hiện mục đích đó."],
+        [558, 5, "Theo chủ nghĩa duy vật biện chứng thì hoạt động thực tiễn là:", ["Phương thức cơ bản của mối quan hệ giữa con người với thế giới", "Hoạt động nhận thức, hoạt động của ý thức", "Hoạt động thụ động nhằm thích nghi với hoàn cảnh", "Hoạt động của tinh thần nói chung"], "A", "Thông qua thực tiễn, con người cải tạo thế giới khách quan đồng thời cải tạo chính bản thân mình; đó là phương thức cơ bản trong quan hệ giữa người với thế giới."],
+        [559, 5, "Theo chủ nghĩa duy vật biện chứng, một trong những hình thức cơ bản của hoạt động thực tiễn là:", ["Hoạt động chính trị - xã hội", "Hoạt động của tinh thần nói chung", "Hoạt động nhận thức", "Hoạt động sáng tạo ra vũ trụ của thượng đế"], "A", "Thực tiễn có 3 hình thức cơ bản: hoạt động sản xuất vật chất, hoạt động chính trị - xã hội và hoạt động thực nghiệm khoa học."],
+        [560, 5, "Theo chủ nghĩa duy vật biện chứng, hoạt động sản xuất vật chất là hình thức thực tiễn có sớm nhất, cơ bản nhất, quan trọng nhất, bởi vì:", ["Ngay từ khi con người mới xuất hiện trên trái đất với tư cách là người, con người đã phải tiến hành sản xuất vật chất để tồn tại", "Sản xuất vật chất bao gồm các hoạt động như đấu tranh giai cấp; đấu tranh giải phóng dân tộc, giải phóng loài người", "Sản xuất vật chất nhằm tạo ra môi trường xã hội dân chủ, lành mạnh", "Sản xuất vật chất tạo ra môi trường xã hội thuận lợi cho con người phát triển"], "A", "Để duy trì sự sống và tồn tại với tư cách con người, hoạt động đầu tiên và tất yếu nhất của nhân loại là lao động sản xuất ra của cải vật chất."],
+        [561, 5, "Theo chủ nghĩa duy vật biện chứng, hoạt động sản xuất vật chất là hình thức thực tiễn có sớm nhất, cơ bản nhất, quan trọng nhất, bởi vì:", ["Sản xuất vật chất là phương thức tồn tại cơ bản của con người và xã hội loài người", "Sản xuất vật chất bao gồm các hoạt động như đấu tranh giai cấp; đấu tranh giải phóng dân tộc, giải phóng loài người", "Sản xuất vật chất nhằm tạo ra môi trường xã hội dân chủ, lành mạnh", "Sản xuất vật chất tạo ra môi trường xã hội thuận lợi cho con người phát triển"], "A", "Sản xuất vật chất quyết định sự tồn tại, phát triển của xã hội và là cơ sở cho mọi hình thức hoạt động thực tiễn khác."],
+        [562, 5, "“Người nông dân đang cày trên cánh đồng”. Từ quan điểm của chủ nghĩa duy vật biện chứng, hãy xác định đây là hình thức hoạt động nào của thực tiễn:", ["Hoạt động sản xuất vật chất", "Hoạt động chính trị - xã hội", "Hoạt động thực nghiệm khoa học", "Hoạt động của tinh thần thế giới"], "A", "Cày ruộng trồng trọt tạo ra lương thực là hoạt động trực tiếp tác động vào tự nhiên để tạo ra của cải vật chất (hoạt động sản xuất vật chất)."],
+        [563, 5, "Theo chủ nghĩa duy vật biện chứng, hoạt động chính trị - xã hội là hoạt động thực tiễn thể hiện tính tự giác cao của con người nhằm:", ["Biến đổi, cải tạo xã hội", "Biến vật tự nó thành vật cho ta", "Nhận thức được tinh thần thế giới", "Hòa nhập với ý niệm tuyệt đối"], "A", "Hoạt động chính trị - xã hội nhằm biến đổi, cải tạo các quan hệ xã hội, chế độ xã hội theo hướng tiến bộ."],
+        [564, 5, "Theo chủ nghĩa duy vật biện chứng, trong thực tiễn, hoạt động chính trị - xã hội bao gồm hoạt động:", ["Đấu tranh giai cấp", "Nghiên cứu khoa học", "Sản xuất vật chất", "Trồng trọt và chăn nuôi"], "A", "Đấu tranh giai cấp là một hình thức điển hình của hoạt động chính trị - xã hội nhằm cải biến quan hệ xã hội."],
+        [565, 5, "Theo chủ nghĩa duy vật biện chứng, trong thực tiễn, hoạt động chính trị - xã hội bao gồm hoạt động:", ["Đấu tranh cho hòa bình, dân chủ, tiến bộ xã hội", "Nghiên cứu khoa học", "Sản xuất vật chất", "Trồng trọt và chăn nuôi"], "A", "Các phong trào đấu tranh vì hòa bình, dân chủ, công bằng và tiến bộ xã hội thuộc về hoạt động chính trị - xã hội."],
+        [566, 5, "Từ quan điểm của chủ nghĩa duy vật biện chứng, hãy xác định “đấu tranh giải phóng dân tộc” là hình thức hoạt động nào của thực tiễn:", ["Hoạt động chính trị - xã hội", "Hoạt động sản xuất vật chất", "Hoạt động thực nghiệm khoa học", "Hoạt động của tinh thần thế giới"], "A", "Đấu tranh giải phóng dân tộc nhằm giành độc lập, thay đổi địa vị chính trị của dân tộc nên là hoạt động chính trị - xã hội."],
+        [567, 5, "Từ quan điểm của chủ nghĩa duy vật biện chứng, hãy xác định “đấu tranh cho hòa bình, dân chủ, tiến bộ xã hội” là hình thức hoạt động nào của thực tiễn:", ["Hoạt động chính trị - xã hội", "Hoạt động sản xuất vật chất", "Hoạt động thực nghiệm khoa học", "Hoạt động của tinh thần thế giới"], "A", "Đây là hoạt động thực tiễn nhằm cải tạo, phát triển các quan hệ chính trị - xã hội của loài người."],
+        [568, 5, "Từ quan điểm của chủ nghĩa duy vật biện chứng, hãy xác định “Thử nghiệm vắc-xin trị Covid-19 trên 1000 dân” là hình thức hoạt động nào của thực tiễn:", ["Hoạt động thực nghiệm khoa học", "Hoạt động chính trị - xã hội", "Hoạt động sản xuất vật chất", "Hoạt động của tinh thần thế giới"], "A", "Thử nghiệm vắc-xin là việc con người chủ động tạo ra những điều kiện nhân tạo để kiểm chứng giả thuyết khoa học, thuộc hoạt động thực nghiệm khoa học."],
+        [569, 5, "Từ quan điểm về hoạt động thực tiễn của chủ nghĩa duy vật biện chứng, hãy cho biết hoạt động nào sau đây KHÔNG phải là hoạt động thực tiễn:", ["Nghiên cứu vắc-xin phòng bệnh", "Người nông dân cày trên đồng", "Thử nghiệm giống lúa mới", "Kỳ họp Quốc hội"], "A", "Theo tài liệu gốc, 'Nghiên cứu' (thiên về hoạt động tư duy lý thuyết trong phòng nghiên cứu, phân biệt với 'thử nghiệm' thực tế) được xếp là hoạt động nhận thức lý thuyết chứ không phải hoạt động thực tiễn vật chất - cảm tính."],
+        [570, 5, "Từ quan điểm về thực tiễn của chủ nghĩa duy vật biện chứng, hãy cho biết hoạt động nào sau đây KHÔNG phải là hoạt động thực tiễn:", ["Sinh viên học trên lớp", "Người nông dân cày trên đồng", "Thử nghiệm thuốc trị bệnh tiểu đường", "Bác tài xế lái xe buýt"], "A", "Sinh viên nghe giảng, học tập trên lớp là hoạt động tiếp thu tri thức (hoạt động nhận thức/tinh thần), chưa phải là hoạt động vật chất - cảm tính cải tạo thế giới."],
+        [571, 5, "Từ quan điểm về thực tiễn của chủ nghĩa duy vật biện chứng, hãy cho biết hoạt động nào sau đây là hoạt động thực tiễn:", ["Đại hội Đảng", "Tư duy sáng tạo ra các ý tưởng", "Sinh viên làm đề tài nghiên cứu khoa học", "Nghiên cứu giống lúa mới"], "A", "Đại hội Đảng là hoạt động tổ chức, hoạch định đường lối chính trị - xã hội thực tế (thuộc hình thức hoạt động chính trị - xã hội của thực tiễn)."],
+        [572, 5, "Từ quan điểm về thực tiễn của chủ nghĩa duy vật biện chứng, hãy cho biết hoạt động nào sau đây là hoạt động thực tiễn:", ["Đấu tranh giải phóng dân tộc", "Tư duy sáng tạo ra các ý tưởng", "Nghiên cứu giống lúa mới", "Sinh viên học bài thi"], "A", "Đấu tranh giải phóng dân tộc là hình thức cơ bản của hoạt động chính trị - xã hội; các phương án B, C, D đều thuộc hoạt động tư duy, học tập."],
+        [573, 5, "Theo chủ nghĩa duy vật biện chứng, một trong những vai trò của thực tiễn đối với nhận thức là:", ["Thực tiễn là mục đích của nhận thức", "Thực tiễn là sự phản ánh của nhận thức", "Thực tiễn là hình ảnh chủ quan của nhận thức", "Thực tiễn là sự tái hiện lại của nhận thức"], "A", "Thực tiễn giữ 3 vai trò đối với nhận thức: (1) Là cơ sở, động lực của nhận thức; (2) Là mục đích của nhận thức; (3) Là tiêu chuẩn kiểm tra chân lý."],
+        [574, 5, "Theo chủ nghĩa duy vật biện chứng, thực tiễn là cơ sở, động lực của nhận thức, một trong những biểu hiện là:", ["Bằng và thông qua hoạt động thực tiễn, con người tác động vào thế giới khách quan, buộc chúng phải bộc lộ những thuộc tính, những quy luật để con người nhận thức", "Thực tiễn là hình ảnh chủ quan của nhận thức", "Thực tiễn là sự tái hiện lại của nhận thức thông qua lăng kính chủ quan của con người", "Thực tiễn là quá trình phản ánh hiện thực khách quan vào nhận thức"], "A", "Chỉ khi tác động trực tiếp vào sự vật thông qua thực tiễn, sự vật mới bộc lộ các thuộc tính và quy luật vốn có để con người nắm bắt."],
+        [575, 5, "Theo chủ nghĩa duy vật biện chứng, thực tiễn là cơ sở, động lực của nhận thức, một trong những biểu hiện là:", ["Thực tiễn luôn đề ra nhiệm vụ của nhận thức", "Thực tiễn là hình ảnh chủ quan của nhận thức", "Thực tiễn là sự tái hiện lại của nhận thức thông qua lăng kính chủ quan của con người", "Thực tiễn là quá trình phản ánh hiện thực khách quan vào nhận thức"], "A", "Nhu cầu sản xuất và đời sống thực tiễn luôn nảy sinh những vấn đề mới, đặt ra nhiệm vụ và thúc đẩy nhận thức giải quyết."],
+        [576, 5, "Theo chủ nghĩa duy vật biện chứng, thực tiễn là cơ sở, động lực của nhận thức, một trong những biểu hiện là:", ["Thực tiễn luôn thúc đẩy cho sự ra đời của các ngành khoa học", "Thực tiễn là hình ảnh chủ quan của nhận thức", "Thực tiễn là sự tái hiện lại của nhận thức thông qua lăng kính chủ quan của con người", "Thực tiễn là quá trình phản ánh hiện thực khách quan vào nhận thức"], "A", "Chính nhu cầu thực tiễn (đo đạc ruộng đất, thiên văn hàng hải, cơ khí...) đã thúc đẩy sự ra đời và phát triển của các ngành khoa học."],
+        [577, 5, "Chọn câu ĐÚNG NHẤT: Theo chủ nghĩa duy vật biện chứng, thực tiễn là mục đích của nhận thức vì:", ["Mọi tri thức khoa học chỉ có ý nghĩa khi nó được áp dụng vào đời sống thực tiễn một cách trực tiếp hay gián tiếp để phục vụ con người", "Thực tiễn cung cấp những tài liệu, vật liệu cho nhận thức của con người", "Thực tiễn nối dài các giác quan của con người", "Thực tiễn là cơ sở chế tạo ra các công cụ, phương tiện, máy móc mới hỗ trợ con người trong quá trình nhận thức"], "A", "Nhận thức không phải để nhận thức thuần túy mà mục đích cuối cùng là quay trở về phục vụ, chỉ đạo hoạt động thực tiễn của con người (B, C, D thuộc vai trò cơ sở, động lực)."],
+        [578, 5, "Theo chủ nghĩa duy vật biện chứng, thực tiễn là tiêu chuẩn để kiểm tra chân lý vì:", ["Chỉ có thực tiễn mới vật chất hóa được tri thức, hiện thực hóa được tư tưởng, qua đó mới khẳng định được chân lý hoặc phủ định một sai lầm nào đó", "Thực tiễn là cơ sở chế tạo ra các công cụ, phương tiện, máy móc mới hỗ trợ con người trong quá trình nhận thức", "Thực tiễn cung cấp những tài liệu, vật liệu cho nhận thức của con người", "Thực tiễn làm cho những nghiên cứu, nhận thức của con người có ý nghĩa"], "A", "Tri thức nằm trong đầu óc chưa thể tự chứng minh tính đúng sai; chỉ khi đưa vào thực tiễn để hiện thực hóa mới kiểm nghiệm được tính chân lý."],
+        [579, 5, "Theo chủ nghĩa duy vật biện chứng, tính tương đối của thực tiễn với tư cách tiêu chuẩn chân lý thể hiện ở chỗ:", ["Thực tiễn có quá trình vận động, biến đổi, phát triển, do đó không bao giờ có thể xác nhận hoặc bác bỏ một cách hoàn toàn một biểu tượng nào đó của con người, dù biểu tượng ấy là thế nào chăng nữa", "Thực tiễn là tiêu chuẩn khách quan duy nhất để kiểm tra, khẳng định chân lý, bác bỏ sai lầm", "Thực tiễn là cơ sở, động lực của nhận thức", "Thực tiễn là mục đích của nhận thức"], "A", "Tiêu chuẩn thực tiễn vừa có tính tuyệt đối vừa có tính tương đối: vì thực tiễn luôn vận động, phát triển nên nó không bao giờ xác nhận hay bác bỏ hoàn toàn vĩnh viễn một tri thức nào."],
+        [580, 5, "Theo chủ nghĩa duy vật biện chứng, từ vai trò của thực tiễn đối với nhận thức, chúng ta rút ra nguyên tắc thực tiễn trong nhận thức và hoạt động, một trong những yêu cầu của quan điểm này là:", ["Nhận thức sự vật phải gắn với nhu cầu thực tiễn", "Xem xét sự vật hiện tượng trong mối quan hệ với sự vật, hiện tượng khác", "Nhận thức sự vật, hiện tượng phải gắn với hoàn cảnh lịch sử cụ thể", "Phải hoạt động theo chủ nghĩa kinh nghiệm"], "A", "Nguyên tắc thực tiễn yêu cầu mọi hoạt động nhận thức và lý luận phải xuất phát từ thực tiễn và gắn liền với nhu cầu thực tiễn."],
+        [581, 5, "Theo chủ nghĩa duy vật biện chứng, từ vai trò của thực tiễn đối với nhận thức, chúng ta rút ra nguyên tắc thực tiễn trong nhận thức và hoạt động, một trong những yêu cầu của quan điểm này là:", ["Tăng cường tổng kết thực tiễn để rút ra những kết luận nhằm góp phần bồi dưỡng, phát triển nhận thức, lý luận", "Xem xét sự vật hiện tượng trong mối quan hệ với sự vật, hiện tượng khác", "Nhận thức sự vật, hiện tượng phải gắn với hoàn cảnh lịch sử cụ thể", "Phải hoạt động theo chủ nghĩa kinh nghiệm"], "A", "Coi trọng công tác tổng kết thực tiễn là yêu cầu cốt lõi của nguyên tắc thực tiễn nhằm bổ sung, phát triển lý luận."],
+        [582, 5, "Theo chủ nghĩa duy vật biện chứng, giai đoạn đầu tiên của quá trình nhận thức, gắn liền với thực tiễn là:", ["Nhận thức cảm tính", "Nhận thức lý tính", "Nhận thức khoa học", "Nhận thức lý luận"], "A", "Con đường biện chứng của sự nhận thức chân lý bắt đầu từ trực quan sinh động, tức là giai đoạn nhận thức cảm tính."],
+        [583, 5, "Theo chủ nghĩa duy vật biện chứng, giai đoạn nhận thức của con người phản ánh trực tiếp khách thể thông qua các giác quan là:", ["Nhận thức cảm tính", "Nhận thức lý tính", "Nhận thức khoa học", "Nhận thức lý luận"], "A", "Nhận thức cảm tính là giai đoạn phản ánh trực tiếp, cụ thể khách thể thông qua sự hoạt động của các giác quan con người."],
+        [584, 5, "Theo chủ nghĩa duy vật biện chứng, nhận thức cảm tính được diễn ra dưới những hình thức là:", ["Cảm giác, tri giác và biểu tượng", "Khái niệm và phán đoán", "Cảm giác, tri giác và khái niệm", "Cảm giác, tri giác, suy luận"], "A", "Giai đoạn nhận thức cảm tính gồm 3 hình thức kế tiếp nhau từ thấp đến cao: Cảm giác, Tri giác và Biểu tượng."],
+        [585, 5, "Theo chủ nghĩa duy vật biện chứng, CẢM GIÁC là hình thức nhận thức của giai đoạn:", ["Nhận thức cảm tính", "Nhận thức lý tính", "Nhận thức khoa học", "Nhận thức lý luận"], "A", "Cảm giác là hình thức mở đầu của giai đoạn nhận thức cảm tính."],
+        [586, 5, "Theo chủ nghĩa duy vật biện chứng, hình thức đầu tiên, giản đơn nhất của giai đoạn nhận thức cảm tính là:", ["Cảm giác", "Tri giác", "Biểu tượng", "Suy luận"], "A", "Cảm giác phản ánh từng thuộc tính riêng lẻ của sự vật khi tác động trực tiếp vào giác quan nên là hình thức đầu tiên, giản đơn nhất."],
+        [587, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức cảm tính, CẢM GIÁC là:", ["Được nảy sinh do sự tác động trực tiếp của khách thể lên các giác quan của con người", "Hình ảnh sự vật được tái hiện trong óc nhờ trí nhớ", "Phản ánh mối liên hệ giữa các sự vật hiện tượng của thế giới trong ý thức con người", "Phương thức quan trọng để tư duy của con người đi từ cái đã biết đến cái chưa biết một cách gián tiếp"], "A", "Cảm giác nảy sinh do sự tác động trực tiếp của các thuộc tính riêng lẻ của khách thể lên các giác quan con người."],
+        [588, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức cảm tính, CẢM GIÁC là:", ["Hình ảnh chủ quan của thế giới khách quan", "Hình ảnh sự vật được tái hiện trong óc nhờ trí nhớ", "Phản ánh mối liên hệ giữa các sự vật hiện tượng của thế giới trong ý thức con người", "Phương thức quan trọng để tư duy của con người đi từ cái đã biết đến cái chưa biết một cách gián tiếp"], "A", "V.I. Lênin định nghĩa: Cảm giác là hình ảnh chủ quan của thế giới khách quan (nội dung là khách quan, hình thức phản ánh là chủ quan)."],
+        [589, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức cảm tính, TRI GIÁC là:", ["Tổng hợp của nhiều cảm giác", "Hình ảnh sự vật được tái hiện trong óc nhờ trí nhớ", "Hình thức đầu tiên, giản đơn nhất của quá trình nhận thức", "Phương thức quan trọng để tư duy của con người đi từ cái đã biết đến cái chưa biết một cách gián tiếp"], "A", "Tri giác là sự tổng hợp nhiều cảm giác riêng lẻ, đem lại hình ảnh tương đối trọn vẹn về sự vật đang tác động trực tiếp lên giác quan."],
+        [590, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức cảm tính, BIỂU TƯỢNG là:", ["Hình ảnh sự vật được tái hiện trong óc nhờ trí nhớ, khi sự vật không trực tiếp tác động vào giác quan của con người", "Kết quả của sự tác động trực tiếp của sự vật đồng thời lên nhiều giác quan của con người", "Hình thức đầu tiên, giản đơn nhất của quá trình nhận thức", "Phương thức quan trọng để tư duy của con người đi từ cái đã biết đến cái chưa biết một cách gián tiếp"], "A", "Biểu tượng là hình thức cao nhất của nhận thức cảm tính, tái hiện lại hình ảnh sự vật trong trí nhớ ngay cả khi sự vật không còn tác động trực tiếp."],
+        [591, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng về nhận thức, chọn câu SAI:", ["Nhận thức cảm tính hiểu bản chất sự vật sâu sắc, hoàn chỉnh", "Nhận thức cảm tính gắn liền với thực tiễn", "Nhận thức cảm tính chưa đem lại những hiểu biết sâu sắc, khái quát trong tính chỉnh thể về sự vật", "Nhận thức cảm tính chưa phân biệt được cái riêng và cái chung của sự vật"], "A", "Nhận thức cảm tính mới chỉ phản ánh bề ngoài của sự vật; chỉ có nhận thức lý tính mới nắm bắt được bản chất sâu sắc, hoàn chỉnh của sự vật."],
+        [592, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng, thông qua tư duy trừu tượng, con người phản ánh sự vật một cách gián tiếp, khái quát, đầy đủ về sự vật là giai đoạn:", ["Nhận thức lý tính", "Nhận thức cảm tính", "Nhận thức kinh nghiệm", "Tri giác và biểu tượng"], "A", "Nhận thức lý tính (tư duy trừu tượng) phản ánh gián tiếp, khái quát những mối liên hệ bản chất, quy luật bên trong của sự vật."],
+        [593, 5, "Theo chủ nghĩa duy vật biện chứng, giai đoạn nhận thức thể hiện dưới các hình thức: Khái niệm, phán đoán và suy lý là:", ["Nhận thức lý tính", "Nhận thức cảm tính", "Nhận thức kinh nghiệm", "Nhận thức thông thường"], "A", "Giai đoạn nhận thức lý tính gồm 3 hình thức cơ bản: Khái niệm, Phán đoán và Suy lý (suy luận)."],
+        [594, 5, "Theo chủ nghĩa duy vật biện chứng, SUY LÝ là hình thức nhận thức của giai đoạn:", ["Nhận thức lý tính", "Nhận thức cảm tính", "Nhận thức kinh nghiệm", "Nhận thức thông thường"], "A", "Suy lý là hình thức cao nhất của giai đoạn nhận thức lý tính."],
+        [595, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức lý tính thì KHÁI NIỆM:", ["Phản ánh khái quát, gián tiếp một hoặc một số thuộc tính chung, có tính bản chất nào đó của một nhóm sự vật, hiện tượng được biểu thị bằng một từ hay một cụm từ", "Hình ảnh sự vật được tái hiện trong óc nhờ trí nhớ, khi sự vật không trực tiếp tác động vào giác quan của con người", "Kết quả của sự tác động trực tiếp của sự vật đồng thời lên nhiều giác quan của con người", "Được nảy sinh do sự tác động trực tiếp của khách thể lên các giác quan của con người"], "A", "Khái niệm là hình thức cơ bản của tư duy trừu tượng, phản ánh những đặc tính bản chất của sự vật và được biểu đạt bằng ngôn ngữ (từ hoặc cụm từ)."],
+        [596, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức lý tính, KHÁI NIỆM là:", ["Kết quả của sự tổng hợp, khái quát biện chứng những tài liệu thu nhận được trong hoạt động thực tiễn", "Hình ảnh sự vật được tái hiện trong óc nhờ trí nhớ, khi sự vật không trực tiếp tác động vào giác quan của con người", "Kết quả của sự tác động trực tiếp của sự vật đồng thời lên nhiều giác quan của con người", "Được nảy sinh do sự tác động trực tiếp của khách thể lên các giác quan của con người"], "A", "Khái niệm hình thành bằng cách tổng hợp, trừu tượng hóa và khái quát hóa các tài liệu thực tiễn và cảm tính."],
+        [597, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức lý tính PHÁN ĐOÁN là:", ["Hình thức liên kết các khái niệm lại để khẳng định hay phủ định một thuộc tính hay một mối liên hệ nào đó của sự vật", "Hình ảnh sự vật được tái hiện trong óc nhờ trí nhớ, khi sự vật không trực tiếp tác động vào giác quan của con người", "Kết quả của sự tác động trực tiếp của sự vật đồng thời lên nhiều giác quan của con người", "Được nảy sinh do sự tác động trực tiếp của khách thể lên các giác quan của con người"], "A", "Phán đoán là hình thức tư duy liên kết các khái niệm để khẳng định hoặc phủ định một đặc điểm, thuộc tính nào đó của đối tượng."],
+        [598, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức lý tính thì trong SUY LÝ:", ["Các phán đoán đã liên kết với nhau theo quy tắc: phán đoán cuối cùng (kết luận) được suy ra từ những phán đoán đã biết làm tiền đề", "Được biểu hiện dưới hình thức ngôn ngữ thành một mệnh đề", "Hình ảnh sự vật được tái hiện trong óc nhờ trí nhớ, khi sự vật không trực tiếp tác động vào giác quan của con người", "Hình thức liên hệ các khái niệm, phản ánh mối liên hệ giữa các sự vật hiện tượng của thế giới trong ý thức con người"], "A", "Suy lý là sự liên kết các phán đoán tiền đề theo quy tắc logic để rút ra phán đoán mới (kết luận)."],
+        [599, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức lý tính thì SUY LÝ là:", ["Phương thức quan trọng để tư duy của con người đi từ cái đã biết đến cái chưa biết một cách gián tiếp", "Được biểu hiện dưới hình thức ngôn ngữ thành một mệnh đề", "Hình ảnh sự vật được tái hiện trong óc nhờ trí nhớ, khi sự vật không trực tiếp tác động vào giác quan của con người", "Hình thức liên hệ các khái niệm, phản ánh mối liên hệ giữa các sự vật hiện tượng của thế giới trong ý thức con người"], "A", "Nhờ suy lý, con người có thể rút ra những tri thức mới từ những tri thức đã có mà không cần quan sát trực tiếp."],
+        [600, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức lý tính thì hình thức quy nạp của SUY LÝ là:", ["Từ tiền đề là những tri thức về riêng từng đối tượng người ta khái quát thành tri thức chung cho cả lớp đối tượng, tức là tư duy vận động từ cái đơn nhất đến cái chung, cái phổ biến", "Từ tiền đề là tri thức chung về cả lớp đối tượng người ta rút ra kết luận là tri thức về riêng từng đối tượng hay bộ phận đối tượng", "Tư duy vận động từ cái chung đến cái ít chung hơn, đến cái đơn nhất", "Liên kết các khái niệm lại để khẳng định hay phủ định một thuộc tính hay một mối liên hệ nào đó của sự vật"], "A", "Suy lý quy nạp đi từ cái riêng, cái đơn nhất (các trường hợp cụ thể) để khái quát lên nguyên lý chung, cái phổ biến."],
+        [601, 5, "Theo chủ nghĩa duy vật biện chứng, trong giai đoạn nhận thức lý tính thì hình thức diễn dịch của SUY LÝ là:", ["Tư duy vận động từ cái chung đến cái ít chung hơn, đến cái đơn nhất", "Tư duy vận động từ cái đơn nhất đến cái chung, cái phổ biến", "Liên kết các khái niệm lại để khẳng định hay phủ định một thuộc tính hay một mối liên hệ nào đó của sự vật", "Từ tiền đề là những tri thức về riêng từng đối tượng người ta khái quát thành tri thức chung cho cả lớp đối tượng"], "A", "Suy lý diễn dịch vận động ngược lại với quy nạp: đi từ tiền đề là tri thức chung (quy luật chung) để suy ra kết luận cho cái riêng, cái đơn nhất."],
+        [602, 5, "Theo chủ nghĩa duy vật biện chứng, nhận thức lý tính khác với nhận thức cảm tính ở chỗ:", ["Phản ánh được mối liên hệ bản chất, tất nhiên, bên trong của sự vật, phản ánh sự vật, hiện tượng một cách sâu sắc", "Chưa phân biệt được cái riêng và cái chung, bản chất và hiện tượng, nguyên nhân và kết quả, v.v... của sự vật", "Là giai đoạn đầu tiên của quá trình nhận thức, gắn liền với thực tiễn", "Nhận thức của con người phản ánh trực tiếp khách thể thông qua các giác quan"], "A", "Nhận thức lý tính vượt qua giới hạn bề ngoài của giác quan để đi sâu nắm bắt bản chất, quy luật tất yếu bên trong của sự vật."],
+        [603, 5, "Theo chủ nghĩa duy vật biện chứng, trong lý luận nhận thức thì sự thống nhất giữa nhận thức cảm tính và nhận thức lý tính thể hiện:", ["Nhận thức cảm tính là cơ sở cho nhận thức lý tính", "Nhận thức lý tính là giai đoạn đầu của nhận thức cảm tính", "Nhận thức cảm tính đem lại những hiểu biết sâu sắc, khái quát trong tính chỉnh thể về sự vật cho nhận thức lý tính", "Nhận thức lý tính đem lại những tri thức trực quan sinh động cho nhận thức cảm tính"], "A", "Không có nhận thức cảm tính cung cấp tài liệu trực quan thì nhận thức lý tính trở nên trống rỗng; do đó nhận thức cảm tính là cơ sở của nhận thức lý tính."],
+        [604, 5, "Theo chủ nghĩa duy vật biện chứng, trong lý luận nhận thức thì sự thống nhất giữa nhận thức cảm tính và nhận thức lý tính thể hiện:", ["Nhờ có nhận thức lý tính mà con người mới đi sâu nhận thức được bản chất của sự vật, hiện tượng", "Nhận thức lý tính là giai đoạn đầu của nhận thức cảm tính", "Nhận thức cảm tính đem lại những hiểu biết sâu sắc, khái quát trong tính chỉnh thể về sự vật cho nhận thức lý tính", "Nhận thức lý tính đem lại những tri thức trực quan sinh động cho nhận thức cảm tính"], "A", "Nhận thức lý tính giúp định hướng, kiểm tra lại tài liệu cảm tính và giúp con người hiểu sâu sắc bản chất sự vật."],
+        [605, 5, "Từ quan điểm của chủ nghĩa duy vật biện chứng về quá trình nhận thức, hãy xác định cụm từ “THỦ ĐÔ” là biểu thị của hình thức:", ["Khái niệm", "Phán đoán", "Suy lý", "Biểu tượng"], "A", "Từ 'Thủ đô' phản ánh khái quát đặc trưng chung nhất của trung tâm đầu não chính trị - hành chính một quốc gia, được biểu đạt bằng một từ nên là Khái niệm."],
+        [606, 5, "Từ quan điểm của chủ nghĩa duy vật biện chứng về quá trình nhận thức, hãy xác định cụm từ “DÂN TỘC” là biểu thị của hình thức:", ["Khái niệm", "Phán đoán", "Suy lý", "Biểu tượng"], "A", "'Dân tộc' là một từ biểu thị một phạm trù/khái niệm khái quát cộng đồng người ổn định hợp thành nhân dân một nước."],
+        [607, 5, "Từ quan điểm của chủ nghĩa duy vật biện chứng về quá trình nhận thức, hãy xác định cụm từ “BÁC SĨ” là biểu thị của hình thức:", ["Khái niệm", "Phán đoán", "Suy lý", "Biểu tượng"], "A", "'Bác sĩ' là một Khái niệm phản ánh thuộc tính chung bản chất của những người hành nghề y khoa khám chữa bệnh."],
+        [608, 5, "Từ quan điểm của chủ nghĩa duy vật biện chứng về quá trình nhận thức, hãy xác định cụm từ “Đồng là kim loại” là biểu thị của hình thức:", ["Phán đoán", "Khái niệm", "Suy lý", "Biểu tượng"], "A", "Câu 'Đồng là kim loại' liên kết hai khái niệm 'Đồng' và 'kim loại' để khẳng định thuộc tính của đồng, do đó là một Phán đoán."],
+        [609, 5, "Từ quan điểm của chủ nghĩa duy vật biện chứng về quá trình nhận thức, hãy xác định cụm từ “Hồ Chí Minh là người Việt Nam đẹp nhất” là biểu thị của hình thức:", ["Phán đoán", "Khái niệm", "Suy lý", "Biểu tượng"], "A", "Mệnh đề này liên kết các khái niệm để đưa ra sự khẳng định về đối tượng, nên thuộc hình thức Phán đoán."],
+        [610, 5, "Theo quan điểm triết học Mác - Lênin, chân lý là:", ["Tri thức phù hợp với hiện thực khách quan mà con người phản ánh và được thực tiễn kiểm nghiệm", "Tri thức phù hợp với hiện thực khách quan mà con người phản ánh và được tri thức kiểm nghiệm", "Tri thức phù hợp với hiện thực khách quan mà con người phản ánh và được số đông kiểm nghiệm", "Toàn bộ tri thức mà con người nhận thức được từ thế giới khách quan"], "A", "Chân lý là những tri thức có nội dung phù hợp với hiện thực khách quan và đã được thực tiễn kiểm nghiệm chứng minh là đúng."],
+        [611, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng, một trong những tính chất của chân lý là:", ["Tính khách quan", "Tính giai cấp", "Tính dân tộc", "Tính cộng đồng"], "A", "Chân lý có 3 tính chất cơ bản: Tính khách quan, Tính tương đối và tính tuyệt đối, và Tính cụ thể."],
+        [612, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng, một trong những tính chất của chân lý là:", ["Tính cụ thể", "Tính giai cấp", "Tính dân tộc", "Tính cộng đồng"], "A", "Chân lý luôn mang tính cụ thể: không có chân lý trừu tượng chung chung, chân lý luôn gắn với điều kiện không gian, thời gian xác định."],
+        [613, 5, "“Thừa nhận chân lý khách quan, tức là chân lý không phụ thuộc vào con người và loài người”. Quan điểm trên của ai:", ["V.I. Lênin", "C. Mác", "Hegel", "Platon"], "A", "Đây là luận điểm của V.I. Lênin trong tác phẩm 'Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán'."],
+        [614, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng, tính tương đối của chân lý thể hiện ở chỗ:", ["Những tri thức của chân lý đúng nhưng chưa hoàn toàn đầy đủ", "Nội dung phản ánh của nó là khách quan, phù hợp với khách thể của nhận thức", "Những tri thức của chân lý phản ánh toàn diện hiện thực khách quan ở mọi giai đoạn lịch sử", "Những tri thức của chân lý phản ánh đầy đủ, toàn diện hiện thực khách quan ở một giai đoạn lịch sử cụ thể xác định"], "A", "Chân lý tương đối là tri thức phản ánh đúng hiện thực khách quan nhưng chưa hoàn toàn đầy đủ, cần tiếp tục bổ sung, phát triển."],
+        [615, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng, tính tương đối của chân lý là do:", ["Điều kiện lịch sử chế ước", "Phản ánh sai", "Tri thức phản ánh chưa chân thực", "Không gắn với thực tiễn"], "A", "Nhận thức của con người ở mỗi thời đại luôn bị giới hạn bởi trình độ thực tiễn và điều kiện lịch sử - xã hội nên chân lý mang tính tương đối."],
+        [616, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng về chân lý thì trong hoạt động thực tiễn cần chống lại khuynh hướng:", ["Cường điệu, tuyệt đối hóa tính tuyệt đối, phủ nhận tính tương đối của chân lý", "Nhận thức chân lý tuyệt đối phải thông qua một loạt các chân lý tương đối", "Thừa nhận tính tuyệt đối của chân lý", "Thừa nhận tính tương đối của chân lý"], "A", "Tuyệt đối hóa chân lý sẽ dẫn đến bệnh giáo điều, bảo thủ, trì trệ; ngược lại tuyệt đối hóa tính tương đối sẽ rơi vào chủ nghĩa tương đối, xét lại."],
+        [617, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng, tính cụ thể của chân lý là:", ["Chân lý luôn phản ánh sự vật, hiện tượng ở trong một điều kiện cụ thể với những hoàn cảnh lịch sử cụ thể trong một không gian và thời gian xác định", "Những tri thức của chân lý đúng nhưng chưa hoàn toàn đầy đủ, nó mới phản ánh đúng một mặt, một bộ phận nào đó của hiện thực khách quan trong những điều kiện giới hạn xác định", "Những tri thức của chân lý phản ánh đầy đủ, toàn diện hiện thực khách quan ở một giai đoạn lịch sử cụ thể xác định", "Nội dung phản ánh của nó là khách quan, là phù hợp với khách thể của nhận thức"], "A", "Tính cụ thể của chân lý khẳng định mỗi chân lý chỉ đúng trong những điều kiện, hoàn cảnh, không gian và thời gian xác định."],
+        [618, 5, "Theo quan điểm của chủ nghĩa duy vật biện chứng, vì chân lý luôn cụ thể, nên trong nhận thức và hoạt động phải quán triệt nguyên tắc:", ["Lịch sử - cụ thể", "Toàn diện", "Lý luận gắn với thực tiễn", "Phát triển"], "A", "Tính cụ thể của chân lý đòi hỏi trong nhận thức và thực tiễn phải tuân thủ nguyên tắc lịch sử - cụ thể, tránh áp dụng rập khuôn, máy móc."],
+
+        // ================= BÀI 6: HỌC THUYẾT HÌNH THÁI KINH TẾ - XÃ HỘI (619 - 704) =================
+        [619, 6, "Tác phẩm nào được coi là đánh dấu sự chín muồi của thế giới quan mới (chủ nghĩa duy vật về lịch sử):", ["Hệ tư tưởng Đức", "Bản thảo kinh tế triết học 1844", "Sự khốn cùng của triết học", "Luận cương về Phoiơbắc"], "A", "Tác phẩm 'Hệ tư tưởng Đức' (1845-1846) do C. Mác và Ph. Ăngghen viết đã trình bày một cách hệ thống những nguyên lý cơ bản của chủ nghĩa duy vật lịch sử."],
+        [620, 6, "Sản xuất vật chất là:", ["Sản xuất xã hội, sản xuất tinh thần", "Sản xuất của cải vật chất", "Sản xuất vật chất và sản xuất tinh thần", "Sản xuất ra đời sống xã hội"], "B", "Sản xuất vật chất là quá trình con người sử dụng công cụ lao động tác động vào tự nhiên, cải biến các dạng vật chất của giới tự nhiên để tạo ra của cải vật chất thỏa mãn nhu cầu tồn tại và phát triển."],
+        [621, 6, "Tư liệu sản xuất bao gồm:", ["Con người và công cụ lao động", "Con người lao động, công cụ lao động và đối tượng lao động", "Đối tượng lao động và tư liệu lao động", "Công cụ lao động và tư liệu lao động"], "C", "Cấu trúc của tư liệu sản xuất gồm 2 yếu tố: Đối tượng lao động và Tư liệu lao động (trong tư liệu lao động có công cụ lao động và phương tiện lao động)."],
+        [622, 6, "Trình độ của lực lượng sản xuất KHÔNG thể hiện ở:", ["Trình độ công cụ lao động và người lao động", "Trình độ tổ chức, phân công lao động xã hội", "Trình độ ứng dụng khoa học vào sản xuất", "Tăng năng suất lao động"], "D", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là D (Năng suất lao động thường được xem là thước đo/kết quả tổng hợp biểu hiện trình độ lực lượng sản xuất)."],
+        [623, 6, "Tiêu chuẩn khách quan để phân biệt các chế độ xã hội trong lịch sử:", ["Quan hệ sản xuất đặc trưng", "Chính trị tư tưởng", "Lực lượng sản xuất", "Phương thức sản xuất"], "A", "Mỗi hình thái kinh tế - xã hội có một kiểu quan hệ sản xuất đặc trưng (tiêu biểu) đóng vai trò là bộ khung, tiêu chuẩn khách quan phân biệt các chế độ xã hội."],
+        [624, 6, "Yếu tố cách mạng nhất trong lực lượng sản xuất:", ["Người lao động", "Công cụ lao động", "Phương tiện lao động", "Tư liệu lao động"], "B", "Công cụ lao động là yếu tố động nhất, cách mạng nhất trong lực lượng sản xuất vì con người luôn tìm cách cải tiến công cụ để tăng năng suất lao động."],
+        [625, 6, "Trong quan hệ sản xuất, quan hệ nào giữ vai trò quyết định:", ["Quan hệ sở hữu tư liệu sản xuất", "Quan hệ tổ chức, quản lý quá trình sản xuất", "Quan hệ phân phối sản phẩm", "Quan hệ sở hữu tư nhân về tư liệu sản xuất"], "A", "Trong 3 mặt của quan hệ sản xuất (sở hữu, tổ chức quản lý, phân phối), quan hệ sở hữu đối với tư liệu sản xuất giữ vai trò quyết định nhất."],
+        [626, 6, "Thời đại đồ đồng tương ứng với hình thái kinh tế – xã hội:", ["Hình thái kinh tế – xã hội cộng sản nguyên thủy", "Hình thái kinh tế – xã hội phong kiến", "Hình thái kinh tế – xã hội chiếm hữu nô lệ", "Hình thái kinh tế – xã hội tư bản chủ nghĩa"], "C", "Công cụ đồ đá gắn với cộng sản nguyên thủy; công cụ đồ đồng gắn với chế độ chiếm hữu nô lệ; công cụ đồ sắt gắn với chế độ phong kiến; máy hơi nước/cơ khí gắn với tư bản chủ nghĩa."],
+        [627, 6, "Nội dung của quá trình sản xuất vật chất là:", ["Tư liệu sản xuất và quan hệ giữa người với người đối với tư liệu sản xuất", "Tư liệu sản xuất và người lao động với kỹ năng lao động tương ứng với công cụ lao động", "Tư liệu sản xuất và tổ chức, quản lý quá trình sản xuất", "Tư liệu sản xuất và con người"], "B", "Nội dung vật chất - kỹ thuật của quá trình sản xuất chính là lực lượng sản xuất, bao gồm tư liệu sản xuất và người lao động với kỹ năng lao động tương ứng."],
+        [628, 6, "Nền tảng vật chất của toàn bộ lịch sử nhân loại là:", ["Lực lượng sản xuất", "Quan hệ sản xuất", "Của cải vật chất", "Phương thức sản xuất"], "A", "Lực lượng sản xuất là nền tảng vật chất - kỹ thuật của mỗi hình thái kinh tế - xã hội và của toàn bộ lịch sử nhân loại."],
+        [629, 6, "Hoạt động tự giác trên quy mô toàn xã hội là đặc trưng cơ bản của nhân tố chủ quan trong xã hội:", ["Cộng sản nguyên thủy", "Tư bản chủ nghĩa", "Xã hội chủ nghĩa", "Phong kiến"], "C", "Dưới chế độ xã hội chủ nghĩa, dựa trên chế độ công hữu về tư liệu sản xuất chủ yếu, con người có điều kiện nhận thức và vận dụng quy luật một cách tự giác trên quy mô toàn xã hội."],
+        [630, 6, "Khuynh hướng của sản xuất là không ngừng biến đổi phát triển. Sự biến đổi đó bao giờ cũng bắt đầu từ:", ["Sự biến đổi, phát triển của cách thức sản xuất", "Sự biến đổi, phát triển của lực lượng sản xuất", "Sự biến đổi, phát triển của kỹ thuật sản xuất", "Sự phát triển của khoa học kỹ thuật"], "B", "Trong phương thức sản xuất, lực lượng sản xuất là nội dung, quan hệ sản xuất là hình thức; sự biến đổi bao giờ cũng bắt đầu từ lực lượng sản xuất (trước hết là công cụ lao động)."],
+        [631, 6, "Tính chất xã hội của lực lượng sản xuất được bắt đầu từ:", ["Xã hội tư bản chủ nghĩa", "Xã hội xã hội chủ nghĩa", "Xã hội phong kiến", "Xã hội chiếm hữu nô lệ"], "A", "Từ nền đại công nghiệp cơ khí của chủ nghĩa tư bản, quá trình sản xuất mang tính chất xã hội hóa cao (nhiều người cùng sử dụng chung tư liệu sản xuất và phối hợp tạo ra sản phẩm)."],
+        [632, 6, "Quy luật xã hội nào giữ vai trò quyết định đối với sự vận động, phát triển của xã hội:", ["Quy luật về sự phù hợp của quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất", "Quy luật tồn tại xã hội quyết định ý thức xã hội", "Quy luật cơ sở hạ tầng quyết định kiến trúc thượng tầng", "Quy luật đấu tranh giai cấp"], "A", "Đây là quy luật cơ bản nhất, phổ biến nhất chi phối toàn bộ sự vận động và phát triển của lịch sử xã hội loài người."],
+        [633, 6, "Trong sự nghiệp xây dựng CNXH ở nước ta, chúng ta cần phải tiến hành:", ["Phát triển lực lượng sản xuất đạt trình độ tiên tiến để tạo cơ sở cho việc xây dựng quan hệ sản xuất mới", "Chủ động xây dựng quan hệ sản xuất mới để tạo cơ sở thúc đẩy lực lượng sản xuất phát triển", "Kết hợp đồng thời phát triển lực lượng sản xuất với từng bước xây dựng quan hệ sản xuất mới phù hợp", "Củng cố xây dựng kiến trúc thượng tầng mới cho phù hợp với cơ sở hạ tầng"], "C", "Vận dụng quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất, Đảng ta chủ trương đồng thời phát triển lực lượng sản xuất (công nghiệp hóa, hiện đại hóa) và từng bước xây dựng quan hệ sản xuất mới phù hợp."],
+        [634, 6, "Thực chất của quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng:", ["Quan hệ giữa đời sống vật chất và đời sống tinh thần của xã hội", "Quan hệ giữa kinh tế và chính trị", "Quan hệ giữa vật chất và tinh thần", "Quan hệ giữa tồn tại xã hội với ý thức xã hội"], "B", "Cơ sở hạ tầng thuộc lĩnh vực kinh tế, kiến trúc thượng tầng thuộc lĩnh vực chính trị - tư tưởng; do đó quan hệ giữa chúng thực chất là quan hệ giữa kinh tế và chính trị."],
+        [635, 6, "Phạm trù hình thái kinh tế – xã hội là phạm trù được áp dụng:", ["Cho mọi xã hội trong lịch sử", "Cho một xã hội cụ thể", "Cho xã hội tư bản chủ nghĩa", "Cho xã hội cộng sản chủ nghĩa"], "A", "Hình thái kinh tế - xã hội là phạm trù chung nhất của chủ nghĩa duy vật lịch sử dùng để chỉ xã hội ở từng nấc thang lịch sử nhất định (áp dụng để nghiên cứu mọi xã hội trong lịch sử)."],
+        [636, 6, "C. Mác viết: “Tôi coi sự phát triển của những hình thái kinh tế - xã hội là một quá trình lịch sử – tự nhiên”, KHÔNG được hiểu theo nghĩa:", ["Sự phát triển của các hình thái kinh tế – xã hội cũng giống như sự phát triển của tự nhiên không phụ thuộc chủ quan của con người", "Sự phát triển của các hình thái kinh tế – xã hội tuân theo quy luật khách quan của xã hội", "Sự phát triển của các hình thái kinh tế – xã hội ngoài tuân theo các quy luật chung còn bị chi phối bởi điều kiện lịch sử cụ thể của mỗi quốc gia dân tộc", "Sự phát triển của các hình thái kinh tế – xã hội tuân theo các quy luật chung"], "D", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án đúng là D."],
+        [637, 6, "Cấu trúc của một hình thái kinh tế – xã hội gồm các yếu tố cơ bản hợp thành:", ["Lĩnh vực vật chất và lĩnh vực tinh thần", "Cơ sở hạ tầng và kiến trúc thượng tầng", "Quan hệ sản xuất, lực lượng sản xuất và kiến trúc thượng tầng", "Quan hệ sản xuất, cơ sở hạ tầng và kiến trúc thượng tầng"], "C", "Mỗi hình thái kinh tế - xã hội được cấu thành bởi 3 yếu tố cơ bản: Lực lượng sản xuất, Quan hệ sản xuất (tạo thành cơ sở hạ tầng) và Kiến trúc thượng tầng."],
+        [638, 6, "Luận điểm: “Tôi coi sự phát triển của các hình thái kinh tế – xã hội là một quá trình lịch sử – tự nhiên” được C. Mác nêu trong tác phẩm:", ["Tư bản", "Hệ tư tưởng Đức", "Lời nói đầu góp phần phê phán khoa kinh tế chính trị", "Tuyên ngôn Đảng cộng sản"], "A", "C. Mác viết luận điểm kinh điển này trong 'Lời tựa viết cho lần xuất bản thứ nhất' bộ 'Tư bản' (1867)."],
+        [639, 6, "Câu nói sau của V.I. Lênin là trong tác phẩm nào: “Chỉ có đem quy những quan hệ xã hội vào những quan hệ sản xuất và đem quy những quan hệ sản xuất vào trình độ của những lực lượng sản xuất thì người ta mới có được cơ sở vững chắc để quan niệm sự phát triển của những hình thái kinh tế – xã hội là một quá trình lịch sử – tự nhiên”:", ["Nhà nước và cách mạng", "Chủ nghĩa tư bản ở Nga", "Những người bạn dân là thế nào và họ đấu tranh chống những người dân chủ xã hội ra sao", "Làm gì?"], "C", "V.I. Lênin nêu luận điểm này trong tác phẩm 'Những người bạn dân là thế nào và họ đấu tranh chống những người dân chủ xã hội ra sao' (1894)."],
+        [640, 6, "Quan hệ sản xuất bao gồm:", ["Quan hệ giữa con người với tự nhiên và con người với con người", "Quan hệ giữa con người với con người trong quá trình sản xuất, lưu thông, tiêu dùng hàng hóa", "Các quan hệ giữa người với người trong quá trình sản xuất", "Quan hệ giữa người với người trong đời sống xã hội"], "C", "Quan hệ sản xuất là tổng hợp các quan hệ kinh tế - vật chất giữa người với người trong quá trình sản xuất vật chất."],
+        [641, 6, "Cách viết nào sau đây là đúng:", ["Hình thái kinh tế – xã hội", "Hình thái kinh tế của xã hội", "Hình thái xã hội", "Hình thái kinh tế, xã hội"], "A", "Thuật ngữ chuẩn xác trong triết học Mác - Lênin là 'Hình thái kinh tế – xã hội' (có dấu gạch nối biểu thị sự thống nhất hữu cơ giữa kinh tế và xã hội)."],
+        [642, 6, "Cơ sở hạ tầng của xã hội là:", ["Đường xá, cầu tàu, bến cảng, bưu điện...", "Tổng hợp các quan hệ sản xuất hợp thành cơ cấu kinh tế của xã hội", "Toàn bộ cơ sở vật chất – kỹ thuật của xã hội", "Đời sống vật chất"], "B", "Trong triết học Mác - Lênin, Cơ sở hạ tầng là toàn bộ những quan hệ sản xuất của một xã hội trong sự vận động hiện thực của chúng hợp thành cơ cấu kinh tế của xã hội đó."],
+        [643, 6, "Kiến trúc thượng tầng của xã hội bao gồm:", ["Toàn bộ các quan hệ xã hội", "Toàn bộ các tư tưởng xã hội và các tổ chức tương ứng", "Toàn bộ những quan điểm chính trị, pháp quyền,... và những thiết chế xã hội tương ứng như nhà nước, đảng phái chính trị, ... được hình thành trên cơ sở hạ tầng nhất định", "Toàn bộ ý thức xã hội"], "C", "Kiến trúc thượng tầng gồm hai bộ phận: hệ thống các hình thái ý thức xã hội (chính trị, pháp quyền, đạo đức, tôn giáo...) và các thiết chế chính trị - xã hội tương ứng (nhà nước, đảng phái, giáo hội...)."],
+        [644, 6, "Xét đến cùng, nhân tố có ý nghĩa quyết định sự thắng lợi của một trật tự xã hội mới là:", ["Năng suất lao động", "Sức mạnh của luật pháp", "Hiệu quả hoạt động của hệ thống chính trị", "Sự điều hành và quản lý xã hội của Nhà nước"], "A", "V.I. Lênin khẳng định: 'Năng suất lao động, xét đến cùng, là cái quan trọng nhất, cái chủ yếu nhất bảo đảm cho thắng lợi của chế độ xã hội mới'."],
+        [645, 6, "Sự phân chia giai cấp trong xã hội bắt đầu từ hình thái kinh tế – xã hội nào:", ["Cộng sản nguyên thủy", "Chiếm hữu nô lệ", "Phong kiến", "Tư bản chủ nghĩa"], "B", "Cuối xã hội nguyên thủy xuất hiện chế độ tư hữu, dẫn đến sự phân hóa giai cấp đầu tiên trong lịch sử ở hình thái kinh tế - xã hội Chiếm hữu nô lệ (chủ nô và nô lệ)."],
+        [646, 6, "Lý luận hình thái kinh tế – xã hội của C. Mác được V.I. Lênin trình bày khái quát trong tác phẩm nào sau đây:", ["Nhà nước và cách mạng", "Những người bạn dân là thế nào và họ đấu tranh chống những người dân chủ xã hội ra sao", "Chủ nghĩa tư bản ở Nga", "Bút ký triết học"], "B", "Trong tác phẩm 'Những người bạn dân là thế nào...', V.I. Lênin đã hệ thống hóa và bảo vệ xuất sắc học thuyết hình thái kinh tế - xã hội của C. Mác."],
+        [647, 6, "C. Mác viết: “Các học thuyết duy vật chủ nghĩa cho rằng con người là sản phẩm của những hoàn cảnh giáo dục... Các học thuyết ấy quên rằng chính những con người làm thay đổi hoàn cảnh và bản thân nhà giáo dục cũng cần phải được giáo dục”. Câu nói này trong tác phẩm nào sau đây:", ["Luận cương về Phoiơbắc", "Hệ tư tưởng Đức", "Bản thảo kinh tế – triết học năm 1844", "Góp phần phê phán triết học pháp quyền của Hêghen"], "A", "Đây là nội dung Luận cương số 3 trong 'Luận cương về Phoiơbắc' (1845) của C. Mác."],
+        [648, 6, "Điểm xuất phát để nghiên cứu xã hội và lịch sử của C. Mác, Ph. Ăngghen là:", ["Con người hiện thực", "Sản xuất vật chất", "Các quan hệ xã hội", "Đời sống xã hội"], "B", "C. Mác và Ph. Ăngghen xuất phát từ hoạt động sản xuất vật chất của con người hiện thực để giải thích toàn bộ đời sống xã hội và lịch sử."],
+        [649, 6, "Cơ sở lý luận nền tảng của đường lối xây dựng chủ nghĩa xã hội của Đảng ta là:", ["Học thuyết về giai cấp và đấu tranh giai cấp của triết học Mác - Lênin", "Phép biện chứng duy vật", "Học thuyết về hình thái kinh tế – xã hội", "Chủ nghĩa duy vật lịch sử"], "C", "Học thuyết hình thái kinh tế - xã hội là cơ sở lý luận khoa học trực tiếp cho con đường đi lên chủ nghĩa xã hội bỏ qua chế độ tư bản chủ nghĩa ở Việt Nam."],
+        [650, 6, "Tư tưởng về hai giai đoạn của hình thái kinh tế – xã hội cộng sản chủ nghĩa được C. Mác và Ph. Ăngghen trình bày trong tác phẩm:", ["Tuyên ngôn của Đảng cộng sản", "Hệ tư tưởng Đức", "Phê phán cương lĩnh Gôta", "Luận cương về Phoiơbắc"], "C", "Trong tác phẩm 'Phê phán cương lĩnh Gôta' (1875), C. Mác phân tích hai giai đoạn phát triển của hình thái kinh tế - xã hội cộng sản chủ nghĩa: giai đoạn thấp (CNXH) và giai đoạn cao (CNCS)."],
+        [651, 6, "Theo quan điểm mác-xít thì mọi xung đột trong lịch sử xét đến cùng đều bắt nguồn từ:", ["Mâu thuẫn về lợi ích giữa những tập đoàn người, giữa các cá nhân", "Mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất", "Mâu thuẫn về hệ tư tưởng", "Mâu thuẫn giai cấp"], "B", "Mọi cuộc cách mạng xã hội và xung đột giai cấp trong lịch sử xét đến cùng đều có nguồn gốc kinh tế sâu xa từ mâu thuẫn giữa lực lượng sản xuất phát triển với quan hệ sản xuất lỗi thời."],
+        [652, 6, "Thực chất của lịch sử xã hội loài người là:", ["Lịch sử đấu tranh giai cấp", "Lịch sử của văn hóa", "Lịch sử của sản xuất vật chất", "Lịch sử của tôn giáo"], "C", "Sản xuất vật chất là cơ sở của sự tồn tại và phát triển xã hội, do đó thực chất của lịch sử nhân loại trước hết là lịch sử của sản xuất vật chất."],
+        [653, 6, "Yếu tố nào sau đây tác động đến cơ sở hạ tầng một cách gián tiếp:", ["Đảng chính trị, viện triết học", "Viện triết học, tổ chức tôn giáo", "Chính phủ, tổ chức tôn giáo", "Tổ chức tôn giáo, Đảng chính trị"], "B", "Trong kiến trúc thượng tầng, Nhà nước và Đảng chính trị tác động trực tiếp đến cơ sở hạ tầng; còn các thiết chế như viện triết học, tổ chức tôn giáo, nghệ thuật... thường tác động gián tiếp thông qua nhà nước và pháp luật."],
+        [654, 6, "Thuật ngữ “Quan hệ sản xuất” lúc đầu được C. Mác gọi là:", ["Quan hệ lao động", "Quan hệ xã hội", "Quan hệ giao tiếp", "Hình thức giao tiếp"], "C", "Trong các tác phẩm thời kỳ đầu (như 'Hệ tư tưởng Đức'), C. Mác dùng thuật ngữ 'quan hệ giao tiếp' hoặc 'hình thức giao tiếp' để chỉ quan hệ sản xuất."],
+        [655, 6, "“Sợi dây xuyên suốt toàn bộ lịch sử nhân loại” theo C. Mác là:", ["Lực lượng sản xuất", "Quan hệ sản xuất", "Đấu tranh giai cấp", "Phương thức sản xuất"], "A", "Lực lượng sản xuất không ngừng kế thừa và phát triển qua các thế hệ, tạo thành sợi dây liên tục xuyên suốt toàn bộ lịch sử nhân loại."],
+        [656, 6, "Việc phát hiện ra chủ nghĩa duy vật lịch sử, C. Mác đã bước đầu đặt cơ sở lý luận cho:", ["Kinh tế chính trị học", "Chủ nghĩa cộng sản khoa học", "Đạo đức học", "Chủ nghĩa xã hội khoa học"], "B", "Theo bảng đáp án chuẩn của tài liệu ôn tập, đáp án đúng là B (Chủ nghĩa cộng sản khoa học)."],
+        [657, 6, "Ý nghĩa của phạm trù hình thái kinh tế – xã hội:", ["Đem lại sự hiểu biết toàn diện về mọi xã hội trong lịch sử", "Đem lại sự hiểu biết đầy đủ về một xã hội cụ thể", "Đem lại những nguyên tắc phương pháp luận xuất phát để nghiên cứu xã hội", "Đem lại một phương pháp tiếp cận xã hội mới"], "C", "Phạm trù hình thái kinh tế - xã hội không thay thế cho việc nghiên cứu từng xã hội cụ thể, mà cung cấp những nguyên tắc phương pháp luận khoa học xuất phát để nghiên cứu xã hội."],
+        [658, 6, "Tính chất của lực lượng sản xuất là:", ["Tính chất hiện đại và tính chất cá nhân", "Tính chất cá nhân và tính chất xã hội hóa", "Tính chất xã hội hóa và tính chất hiện đại", "Tính chất xã hội và tính chất hiện đại"], "B", "Tùy theo công cụ lao động thủ công hay máy móc đại công nghiệp mà lực lượng sản xuất mang tính chất cá nhân hoặc tính chất xã hội hóa."],
+        [659, 6, "Tính chất đối kháng của kiến trúc thượng tầng là do nguyên nhân:", ["Khác nhau về quan điểm tư tưởng", "Từ tính đối kháng của cơ sở hạ tầng", "Tranh giành quyền lực", "Cả a và b"], "B", "Kiến trúc thượng tầng phản ánh cơ sở hạ tầng; khi cơ sở hạ tầng có mâu thuẫn đối kháng về lợi ích kinh tế thì kiến trúc thượng tầng cũng mang tính đối kháng về chính trị, tư tưởng."],
+        [660, 6, "Chế độ công hữu về tư liệu sản xuất:", ["Là mục đích tự thân của chủ nghĩa xã hội", "Là kết quả của trình độ xã hội hóa cao của lực lượng sản xuất", "Là mục tiêu của lý tưởng cộng sản", "Cả a và c"], "B", "Chế độ công hữu không phải là ý muốn chủ quan mà tất yếu nảy sinh khi lực lượng sản xuất phát triển đạt tới trình độ xã hội hóa cao."],
+        [661, 6, "Bản chất chế độ sở hữu xã hội chủ nghĩa là:", ["Đa hình thức sở hữu", "Chế độ công hữu về tư liệu sản xuất", "Sở hữu hỗn hợp", "Cả a và c"], "B", "Đặc trưng bản chất của quan hệ sản xuất xã hội chủ nghĩa là xác lập chế độ công hữu về các tư liệu sản xuất chủ yếu."],
+        [662, 6, "Mối quan hệ giữa lĩnh vực kinh tế và lĩnh vực chính trị của xã hội được khái quát trong quy luật:", ["Quy luật về mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng", "Quy luật đấu tranh giai cấp", "Quy luật tồn tại xã hội quyết định ý thức xã hội", "Cả a, b và c"], "A", "Quy luật cơ sở hạ tầng quyết định kiến trúc thượng tầng và sự tác động trở lại của kiến trúc thượng tầng đối với cơ sở hạ tầng khái quát mối quan hệ giữa kinh tế và chính trị."],
+        [663, 6, "Trong lịch sử xã hội, chế độ nào sau đây ra đời đầu tiên:", ["Mẫu quyền", "Phụ quyền", "Đồng thời", "Cả a, b và c"], "A", "Trong xã hội nguyên thủy, do kinh tế hái lượm và hôn nhân quần hôn, thị tộc mẫu quyền ra đời trước thị tộc phụ quyền."],
+        [664, 6, "Định nghĩa đúng về bộ lạc là:", ["Sự liên kết của các thị tộc một cách ngẫu nhiên", "Kết quả tan rã của thị tộc", "Tập hợp của nhiều thị tộc có cùng huyết thống", "Cộng đồng người có trước thị tộc"], "C", "Bộ lạc là cộng đồng dân cư được hình thành từ sự liên kết của nhiều thị tộc có quan hệ huyết thống hoặc hôn nhân gần gũi."],
+        [665, 6, "Đâu không phải là nguyên nhân ra đời của hình thái kinh tế - xã hội cộng sản chủ nghĩa:", ["Mâu thuẫn giữa lực lượng sản xuất đã xã hội hóa cao với quan hệ sản xuất tư nhân tư bản chủ nghĩa", "Mâu thuẫn giữa giai cấp vô sản với giai cấp tư sản", "Mâu thuẫn giữa đế quốc với đế quốc", "Chủ nghĩa tư bản gây ra chiến tranh, khủng bố, ô nhiễm môi trường"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án được chọn là A."],
+        [666, 6, "Hãy hoàn chỉnh luận điểm của Ăngghen: “Điểm khác biệt căn bản giữa xã hội loài người với xã hội loài vật là ở chỗ: Loài vật may mắn lắm chỉ hái lượm, trong khi con người lại......”:", ["Suy nghĩ", "Sáng tạo", "Hưởng thụ những giá trị tinh thần", "Sản xuất"], "D", "Ph. Ăngghen chỉ ra lao động sản xuất (chế tạo công cụ để sản xuất ra tư liệu sinh hoạt) là điểm khác biệt căn bản nhất giữa con người và loài vật."],
+        [667, 6, "Lực lượng sản xuất là biểu hiện của:", ["Mối quan hệ giữa người với người trong quá trình sản xuất", "Tổng hợp công cụ lao động và đối tượng lao động", "Quan hệ giữa con người với thiên nhiên trong quá trình sản xuất", "Tiền đề của nền sản xuất vật chất"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A (lưu ý lý thuyết: lực lượng sản xuất biểu hiện mối quan hệ giữa con người với tự nhiên trong quá trình sản xuất, còn quan hệ sản xuất là quan hệ giữa người với người)."],
+        [668, 6, "Lực lượng sản xuất biểu hiện:", ["Tiềm năng hoạt động của con người", "Năng lực tác động vào thiên nhiên của con người", "Tính chất của một phương thức sản xuất", "Ý chí và bản lĩnh của con người"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [669, 6, "Tính chất của lực lượng sản xuất là nói đến:", ["Tính xã hội của lực lượng sản xuất", "Tính phổ biến của lực lượng sản xuất", "Tính văn hóa của công cụ sản xuất", "Sức mạnh và hiệu quả của lao động"], "A", "Tính chất của lực lượng sản xuất nói lên tính chất cá nhân hay tính chất xã hội hóa trong việc sử dụng tư liệu sản xuất."],
+        [670, 6, "Tính chất là yếu tố năng động nhất trong lực lượng sản xuất của công cụ lao động được cải tạo bởi:", ["Sức ép buộc phải tăng năng suất lao động", "Nhu cầu ngày càng gia tăng của xã hội", "Cả a và b đều đúng", "Cả a và b đều sai"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [671, 6, "Quan hệ sản xuất là:", ["Nhân tố tạo nên lực lượng sản xuất", "Nhân tố độc lập hoàn toàn với lực lượng sản xuất", "Hình thức xã hội của lực lượng sản xuất", "Nội dung của quá trình sản xuất"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A (về lý luận, quan hệ sản xuất là hình thức xã hội của lực lượng sản xuất)."],
+        [672, 6, "Trong quan hệ sản xuất nhân tố có vai trò quyết định nhất là:", ["Quan hệ trong phân phối sản phẩm", "Quan hệ trong tổ chức và quản lý sản xuất", "Quan hệ giữa các bộ phận hợp thành quá trình sản xuất", "Quan hệ về sở hữu tư liệu sản xuất"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A (đối chiếu câu 625 thì quan hệ sở hữu tư liệu sản xuất quyết định)."],
+        [673, 6, "Quan hệ sản xuất do lực lượng sản xuất quy định và nó:", ["Hoàn toàn phụ thuộc vào lực lượng sản xuất", "Hoàn toàn độc lập với lực lượng sản xuất sau khi đã hình thành", "Có thể tác động trở lại lực lượng sản xuất", "Không còn phụ thuộc vào lĩnh vực sản xuất vật chất nữa"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A (quan hệ sản xuất chịu sự quy định khách quan của trình độ lực lượng sản xuất và có tính độc lập tương đối tác động trở lại)."],
+        [674, 6, "Trình độ ứng dụng khoa học công nghệ vào sản xuất là:", ["Một nhân tố của quan hệ sản xuất", "Một nhân tố của lực lượng sản xuất", "Thuộc cả hai lĩnh vực trên", "Không thuộc lĩnh vực nào trong cả hai lĩnh vực trên"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A (khoa học ngày nay trở thành lực lượng sản xuất trực tiếp)."],
+        [675, 6, "Trong quá trình sản xuất người ta chỉ cảm nhận bằng giác quan là lực lượng sản xuất đang vận động. Người ta chỉ hiểu được nó đang vận động trong quan hệ sản xuất nào khi:", ["Sản phẩm của quá trình sản xuất có chất lượng ra sao", "Năng suất lao động của quá trình sản xuất đó ra sao", "Nó vận động chủ yếu vì lợi ích của ai", "Nó có vai trò gì trong nền kinh tế quốc dân"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [676, 6, "Hãy lựa chọn quan niệm đúng nhất:", ["Khi có sự không phù hợp giữa quan hệ sản xuất và lực lượng sản xuất, quan hệ sản xuất sẽ phát huy tác động điều chỉnh lực lượng sản xuất", "Khi có sự không phù hợp giữa lực lượng sản xuất và Quan hệ sản xuất, cả hai sẽ tự điều chỉnh để thiết lập lại sự phù hợp", "Khi có sự không phù hợp giữa quan hệ sản xuất và lực lượng sản xuất, quan hệ sản xuất sẽ kìm hãm sự phát triển của lực lượng sản xuất", "Khi có sự không phù hợp giữa quan hệ sản xuất và lực lượng sản xuất, những yếu tố của kiến trúc thượng tầng sẽ điều tiết lực lượng sản xuất để thiết lập lại sự phù hợp"], "B", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là B."],
+        [677, 6, "Một trong những dấu hiệu của sự không phù hợp giữa quan hệ sản xuất và lực lượng sản xuất là:", ["Văn học nghệ thuật trở nên nghèo nàn", "Pháp luật trở nên rối ren", "Đấu tranh giai cấp gay gắt hơn", "Giao thông bị tắc nghẽn"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [678, 6, "Khái niệm “Cơ sở hạ tầng” của Chủ nghĩa Duy vật lịch sử dùng để chỉ:", ["Toàn bộ quan hệ sản xuất tồn tại trong một hình thái kinh tế xã hội nào đó", "Toàn bộ cơ sở vật chất kỹ thuật của một nền kinh tế quốc dân", "Toàn bộ những điều kiện tự nhiên của một quốc gia", "Dân số và chất lượng dân số của một quốc gia"], "A", "Cơ sở hạ tầng là toàn bộ những quan hệ sản xuất hợp thành cơ cấu kinh tế của một xã hội nhất định."],
+        [679, 6, "Cái gì dưới đây hợp thành cơ cấu kinh tế của một xã hội nhất định:", ["Toàn bộ các ngành kinh tế của một quốc gia", "Toàn bộ quan hệ sản xuất đang tồn tại", "Tổng sản phẩm quốc nội", "Hợp thể của sự lãnh đạo kinh tế của Nhà nước trong quan hệ với tất cả các ngành kinh tế trong nước"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [680, 6, "Quan hệ sản xuất thống trị có vai trò:", ["Chi phối các quan hệ khác trong cùng một cơ sở hạ tầng", "Quy định xu hướng vận động chung của cả nền kinh tế", "Gộp cả a và b", "Cả a, b, c đều sai"], "A", "Trong một cơ sở hạ tầng gồm nhiều kiểu quan hệ sản xuất, quan hệ sản xuất thống trị giữ vai trò chủ đạo, chi phối các quan hệ sản xuất khác."],
+        [681, 6, "Quan điểm nào sau đây là quan điểm sai lầm:", ["Kiến trúc thượng tầng mang bản chất tinh thần", "Kiến trúc thượng tầng thay đổi khi quan hệ sản xuất đặc trưng bị thay thế", "Kiến trúc thượng tầng có quan hệ biện chứng với Cơ sở hạ tầng", "Cơ sở hạ tầng và Kiến trúc thượng tầng tương ứng hợp thành một hình thái kinh tế xã hội xác định"], "A", "Kiến trúc thượng tầng không chỉ có các quan điểm tinh thần (tư tưởng) mà còn bao gồm cả các thiết chế tổ chức vật chất - xã hội (nhà nước, quân đội, cảnh sát, nhà tù...)."],
+        [682, 6, "Hãy lựa chọn quan niệm đúng nhất:", ["Mọi Kiến trúc thượng tầng đều mang tính giai cấp", "Chính Kiến trúc thượng tầng chủ động xây dựng cơ sở hạ tầng cho mình", "Có những Kiến trúc thượng tầng mang tính giai cấp", "Bản chất của Kiến trúc thượng tầng là tính tinh thần"], "B", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là B."],
+        [683, 6, "Hãy xác định quan niệm đúng nhất:", ["Kiến trúc thượng tầng là các quan hệ tinh thần và tạo nên đời sống tinh thần của xã hội", "Kiến trúc thượng tầng có thể được thiết lập chỉ từ ý muốn chủ quan của giai cấp thống trị", "Kiến trúc thượng tầng cũng là tập hợp những quan hệ nhất định giữa người với người", "Các yếu tố hợp thành của nó cũng bị xóa bỏ"], "B", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là B."],
+        [684, 6, "Chức năng của quan hệ sản xuất thống trị là:", ["Làm cho nền kinh tế phát triển liên tục", "Giữ cho xã hội ở trạng thái ổn định", "Bảo vệ lực lượng lao động của xã hội", "Thỏa mãn lợi ích của giai cấp thống trị"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [685, 6, "Ở Việt Nam hiện nay, Cơ sở hạ tầng là tổng hợp của:", ["Quan hệ sản xuất Tư bản chủ nghĩa, quan hệ sản xuất xã hội chủ nghĩa", "Quan hệ sản xuất sản xuất hàng hóa và quan hệ sản xuất xã hội chủ nghĩa", "Quan hệ sản xuất xã hội chủ nghĩa, quan hệ sản xuất Tư bản chủ nghĩa, quan hệ sản xuất hàng hóa nhỏ, kinh tế hộ gia đình", "Quan hệ sản xuất xã hội chủ nghĩa với hai thành phần là Kinh tế quốc doanh và kinh tế hợp tác xã"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A (Cơ sở hạ tầng nước ta trong thời kỳ quá độ mang tính chất quá độ, đan xen nhiều loại hình quan hệ sản xuất)."],
+        [686, 6, "Hình thái kinh tế - xã hội là một phạm trù của Chủ nghĩa Duy vật lịch sử dùng để chỉ:", ["Cách thức tổ chức đời sống kinh tế ở một thời đại nhất định", "Xã hội ở một giai đoạn lịch sử được xác định bởi một quan hệ sản xuất đặc trưng của thời kỳ lịch sử đó", "Một xã hội với toàn bộ các điều kiện tự nhiên và xã hội xác định", "Một xã hội xác định với một chế độ chính trị tương ứng"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [687, 6, "Quan hệ sản xuất là quan hệ:", ["Do các quan hệ xã hội khác sinh ra", "Suy cho cùng quy định tất cả các quan hệ xã hội khác", "Giữa con người với lực lượng sản xuất", "Nằm trong quan hệ chính trị"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [688, 6, "Hãy xác định chính xác: “Sự thay thế lẫn nhau giữa các hình thái kinh tế - xã hội cái cao hơn thay cho cái thấp là quá trình lịch sử tự nhiên” được hiểu theo ý nghĩa là:", ["Quá trình đó không có liên quan gì đến con người mà là một hiện tượng tự nhiên", "Quá trình đó diễn ra do tác động của những quy luật của giới tự nhiên", "Quá trình đó là kết quả của hoạt động có ý thức là hoạt động của con người nhưng vẫn diễn ra theo các quy luật tất yếu, không phụ thuộc vào ý muốn chủ quan của con người", "Cả a, b, c đều không đúng"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [689, 6, "Muốn hiểu một cách đúng đắn về đời sống xã hội thì tốt nhất phải nghiên cứu:", ["Quan hệ sản xuất", "Quan hệ chính trị", "Quan hệ giữa các khái niệm hành chính với chính quyền trung ương", "Quan hệ pháp quyền"], "A", "Vì quan hệ sản xuất là quan hệ cơ bản, nguyên thủy và quyết định mọi quan hệ xã hội khác nên muốn hiểu đúng xã hội phải bắt đầu nghiên cứu từ quan hệ sản xuất."],
+        [690, 6, "Theo quan niệm của Đảng và Nhà nước ta, một trong những nhân tố định hướng Xã hội chủ nghĩa trong nền kinh tế thị trường của chúng ta là:", ["Ưu tiên phát triển công nghiệp nặng một cách hợp lý", "Kinh tế nhà nước phải giữ vai trò chủ đạo", "Nền kinh tế phải luôn luôn là kinh tế nhiều thành phần", "GDP phải luôn luôn tăng trưởng năm sau cao hơn năm trước"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A (kinh tế nhà nước giữ vai trò chủ đạo cũng là đặc trưng quan trọng của kinh tế thị trường định hướng XHCN)."],
+        [691, 6, "Trong các yếu tố hợp thành ý thức, cái chiếm nội dung lớn nhất là:", ["Ý chí", "Tâm lý", "Tiềm thức", "Tri thức"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A (về mặt cấu trúc ý thức thì tri thức là phương thức tồn tại và hạt nhân của ý thức)."],
+        [692, 6, "Một hiện tượng được gọi là có tính quy luật nếu nó:", ["Bộc lộ ra qua các mối liên hệ", "Có liên hệ với bản chất", "Được lặp đi lặp lại", "Thể hiện bản chất"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A (tính quy luật gắn liền với các mối liên hệ tất nhiên, lặp lại)."],
+        [693, 6, "Mác coi việc con người “Sản xuất ra những tư liệu sinh hoạt của mình” là:", ["Một sáng tạo vĩ đại của con người và loài người", "Sự khác biệt đầu tiên giữa con người và động vật", "Sự tuyên chiến với thiên nhiên của con người", "Gián tiếp sản xuất ra chính đời sống vật chất của mình"], "D", "Trong 'Hệ tư tưởng Đức', C. Mác viết: 'Sản xuất ra những tư liệu sinh hoạt của mình, như thế con người đã gián tiếp sản xuất ra chính đời sống vật chất của mình'."],
+        [694, 6, "Khi có sự thay đổi trong nền sản xuất vật chất, những lĩnh vực chịu tác động và biến đổi theo là:", ["Mọi quan hệ xã hội", "Quan hệ chính trị", "Quan hệ đạo đức", "Quan hệ pháp quyền"], "A", "Phương thức sản xuất vật chất quyết định toàn bộ đời sống xã hội; khi nền sản xuất vật chất thay đổi thì mọi quan hệ xã hội (chính trị, pháp quyền, đạo đức...) đều biến đổi theo."],
+        [695, 6, "Chế độ công hữu theo quan điểm biện chứng của C. Mác là sự phủ định của phủ định, nghĩa là:", ["Xóa bỏ chế độ tư hữu nói chung", "Xóa bỏ chế độ tư hữu và sở hữu cá nhân nói chung", "Sự thống nhất giữa sở hữu xã hội với sở hữu cá nhân", "Cả a và b"], "D", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án đúng là D."],
+        [696, 6, "Điều kiện nào xuất hiện hình thái kinh tế - xã hội cộng sản chủ nghĩa:", ["Sự phát triển của lực lượng sản xuất dưới chủ nghĩa tư bản đạt đến mức độ nhất định", "Lực lượng giai cấp công nhân trở nên đông đảo mâu thuẫn gay gắt với giai cấp tư sản", "Giai cấp công nhân giác ngộ cách mạng, có chính đảng lãnh đạo và kiên quyết đấu tranh giành lấy chính quyền từ tay giai cấp tư sản", "Câu A, B, C đều đúng"], "A", "Tiền đề vật chất quyết định nhất cho sự ra đời của hình thái kinh tế - xã hội cộng sản chủ nghĩa là sự phát triển của lực lượng sản xuất dưới chủ nghĩa tư bản đạt tới trình độ xã hội hóa cao."],
+        [697, 6, "Hình thái kinh tế - xã hội cộng sản chủ nghĩa bắt đầu và kết thúc khi nào:", ["Từ khi Đảng Cộng sản ra đời và xây dựng xong Chủ nghĩa xã hội", "Từ thời kỳ quá độ đến khi xây dựng xong chủ nghĩa xã hội", "Từ thời kỳ quá độ đến khi xây dựng xong giai đoạn cao của xã hội cộng sản", "Bắt đầu từ giai đoạn cao của chủ nghĩa cộng sản đến khi xây dựng xong giai đoạn cao của chủ nghĩa cộng sản"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [698, 6, "Điền vào ô trống: “Lực lượng sản xuất hàng đầu của nhân loại là ...(1)..., là người lao động” (V.I. Lênin):", ["Khoa học kỹ thuật", "Nền đại công nghiệp", "Công nhân", "Trí thức"], "D", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án đúng là D (nguyên văn luận điểm của V.I. Lênin: 'Lực lượng sản xuất hàng đầu của toàn thể nhân loại là công nhân, là người lao động')."],
+        [699, 6, "Quy luật xã hội nào giữ vai trò quyết định đối với sự vận động, phát triển của xã hội:", ["Quy luật về sự phù hợp của quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất", "Quy luật tồn tại xã hội quyết định ý thức xã hội", "Quy luật cơ sở hạ tầng quyết định kiến trúc thượng tầng", "Quy luật đấu tranh giai cấp"], "A", "Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất là quy luật cơ bản nhất chi phối sự phát triển của xã hội."],
+        [700, 6, "Sự phát triển của các hình thái kinh tế - xã hội:", ["Là quá trình lịch sử - tự nhiên", "Là quá trình lịch sử hướng theo ý chí của giai cấp cầm quyền", "Là quá trình lịch sử hướng theo ý chí của đảng cầm quyền", "Không có phương án nào đúng"], "A", "C. Mác khẳng định sự thay thế và phát triển của các hình thái kinh tế - xã hội diễn ra theo quy luật khách quan, là một quá trình lịch sử - tự nhiên."],
+        [701, 6, "Quan hệ sản xuất bao gồm:", ["Tất cả các quan hệ giữa con người với con người trong xã hội", "Tất cả các quan hệ giữa con người với con người trong quá trình sản xuất, lưu thông và tiêu dùng hàng hóa", "Tất cả các quan hệ giữa con người với con người trong quá trình sản xuất", "Không có phương án nào đúng"], "B", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là B."],
+        [702, 6, "Theo quan niệm của chủ nghĩa Mác - Lênin thì hình thái kinh tế - xã hội cộng sản chủ nghĩa được chia thành mấy giai đoạn chính:", ["Một", "Ba", "Bốn", "Hai"], "D", "Hình thái kinh tế - xã hội cộng sản chủ nghĩa gồm 2 giai đoạn chính: giai đoạn thấp (chủ nghĩa xã hội) và giai đoạn cao (chủ nghĩa cộng sản)."],
+        [703, 6, "Định nghĩa đúng về thị tộc trong xã hội nguyên thủy:", ["Thị tộc chỉ là một hình thức là thị tộc mẫu quyền", "Thị tộc chỉ là một hình thức là thị tộc phụ quyền", "Thị tộc phụ quyền thay thế thị tộc mẫu quyền", "Cả a, b, c đều sai"], "A", "Theo bảng đáp án chuẩn của tài liệu ôn tập, phương án chọn là A."],
+        [704, 6, "Quan niệm ĐÚNG nhất về bộ tộc:", ["Ở thời kỳ có Bộ tộc thì chưa có Nhà nước", "Bộ tộc xuất hiện ở thời kỳ manh nha hình thành giai cấp", "Nhà nước đã xuất hiện ở thời kỳ bộ tộc", "Nhà nước ra đời khi bộ tộc tan rã"], "B", "Bộ tộc hình thành từ sự liên kết nhiều bộ lạc, xuất hiện khi xã hội bắt đầu phân hóa và manh nha hình thành giai cấp."]
+    ];
+
+    // Chuyển đổi dữ liệu thô thành đối tượng cấu trúc chuẩn
+    const QUESTIONS = RAW_QUESTIONS.map(item => ({
+        id: item[0],
+        lesson: item[1],
+        question: item[2],
+        options: {
+            A: item[3][0],
+            B: item[3][1],
+            C: item[3][2],
+            D: item[3][3]
+        },
+        answer: item[4],
+        explanation: item[5]
+    }));
+
+    const LESSON_NAMES = {
+        4: "Bài 4: Nội dung phép biện chứng duy vật",
+        5: "Bài 5: Lý luận nhận thức",
+        6: "Bài 6: Học thuyết hình thái kinh tế - xã hội"
+    };
+
+    // ================= STATE MANAGEMENT =================
+    const STORAGE_KEY = "marx_lenin_quiz_progress_v1";
+    let userAnswers = {}; // { [questionId]: "A" | "B" | "C" | "D" }
+    let currentFilterLesson = "all"; // "all" | "4" | "5" | "6"
+    let searchQuery = "";
+    let isShuffled = false;
+    let onlyWrongMode = false;
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+
+    // Load saved progress from localStorage
+    function loadProgress() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (parsed && typeof parsed === "object") {
+                    userAnswers = parsed.answers || {};
+                    if (typeof parsed.lastQuestionId === "number") {
+                        const idx = filteredQuestions.findIndex(q => q.id === parsed.lastQuestionId);
+                        if (idx !== -1) currentIndex = idx;
+                    }
+                }
+            }
+        } catch (e) {
+            console.warn("Không thể đọc dữ liệu từ localStorage:", e);
+        }
+    }
+
+    // Save progress to localStorage
+    function saveProgress() {
+        try {
+            const currentQ = filteredQuestions[currentIndex];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                answers: userAnswers,
+                lastQuestionId: currentQ ? currentQ.id : 390
+            }));
+        } catch (e) {
+            console.warn("Không thể lưu tiến độ vào localStorage:", e);
+        }
+    }
+
+    // ================= FILTERING & SHUFFLING =================
+    function applyFilters(preserveQuestionId = null) {
+        let list = [...QUESTIONS];
+
+        // 1. Filter by Lesson
+        if (currentFilterLesson !== "all") {
+            const lessonNum = parseInt(currentFilterLesson, 10);
+            list = list.filter(q => q.lesson === lessonNum);
+        }
+
+        // 2. Filter by Wrong Mode
+        if (onlyWrongMode) {
+            list = list.filter(q => userAnswers[q.id] && userAnswers[q.id] !== q.answer);
+        }
+
+        // 3. Filter by Search Query (Question Number or Text)
+        if (searchQuery.trim() !== "") {
+            const qLower = searchQuery.trim().toLowerCase();
+            const numMatch = qLower.replace(/^câu\s*/i, "").trim();
+            list = list.filter(q => {
+                if (/^\d+$/.test(numMatch) && q.id.toString().includes(numMatch)) {
+                    return true;
+                }
+                return (
+                    q.question.toLowerCase().includes(qLower) ||
+                    q.options.A.toLowerCase().includes(qLower) ||
+                    q.options.B.toLowerCase().includes(qLower) ||
+                    q.options.C.toLowerCase().includes(qLower) ||
+                    q.options.D.toLowerCase().includes(qLower)
+                );
+            });
+        }
+
+        // 4. Shuffle if active
+        if (isShuffled) {
+            for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+            }
+        }
+
+        filteredQuestions = list;
+
+        if (preserveQuestionId !== null) {
+            const foundIdx = filteredQuestions.findIndex(q => q.id === preserveQuestionId);
+            currentIndex = foundIdx !== -1 ? foundIdx : 0;
+        } else {
+            currentIndex = 0;
+        }
+
+        renderAll();
+    }
+
+    // ================= RENDERING UI =================
+    function updateStats() {
+        let correctCount = 0;
+        let wrongCount = 0;
+
+        QUESTIONS.forEach(q => {
+            const chosen = userAnswers[q.id];
+            if (chosen) {
+                if (chosen === q.answer) correctCount++;
+                else wrongCount++;
+            }
+        });
+
+        const answeredTotal = correctCount + wrongCount;
+        const pct = Math.round((answeredTotal / QUESTIONS.length) * 100);
+
+        document.getElementById("stat-correct").textContent = correctCount;
+        document.getElementById("stat-wrong").textContent = wrongCount;
+        document.getElementById("wrong-count-badge").textContent = wrongCount;
+        document.getElementById("progress-bar").style.width = `${pct}%`;
+
+        // Drawer legends
+        document.getElementById("legend-correct").textContent = correctCount;
+        document.getElementById("legend-wrong").textContent = wrongCount;
+        document.getElementById("legend-unanswered").textContent = QUESTIONS.length - answeredTotal;
+    }
+
+    function renderQuestionCard() {
+        const emptyState = document.getElementById("empty-state");
+        const questionCard = document.getElementById("question-card");
+        const btnPrev = document.getElementById("btn-prev");
+        const btnNext = document.getElementById("btn-next");
+        const bottomCounter = document.getElementById("bottom-counter");
+
+        if (filteredQuestions.length === 0) {
+            emptyState.classList.remove("hidden");
+            questionCard.classList.add("hidden");
+            btnPrev.disabled = true;
+            btnNext.disabled = true;
+            bottomCounter.textContent = "0/0";
+
+            const desc = document.getElementById("empty-state-desc");
+            if (onlyWrongMode) {
+                desc.textContent = "Tuyệt vời! Bạn hiện không có câu trả lời sai nào trong mục này.";
+            } else {
+                desc.textContent = "Không tìm thấy câu hỏi khớp với từ khóa của bạn.";
+            }
+            return;
+        }
+
+        emptyState.classList.add("hidden");
+        questionCard.classList.remove("hidden");
+
+        if (currentIndex < 0) currentIndex = 0;
+        if (currentIndex >= filteredQuestions.length) currentIndex = filteredQuestions.length - 1;
+
+        const q = filteredQuestions[currentIndex];
+        const chosenAnswer = userAnswers[q.id]; // undefined if not answered yet
+        const isAnswered = Boolean(chosenAnswer);
+
+        // Update Header Badges
+        document.getElementById("q-number-badge").textContent = `Câu ${q.id}`;
+        document.getElementById("q-lesson-badge").textContent = LESSON_NAMES[q.lesson];
+        document.getElementById("q-position-text").textContent = `${currentIndex + 1} / ${filteredQuestions.length}`;
+        bottomCounter.textContent = `${currentIndex + 1}/${filteredQuestions.length}`;
+
+        // Update Question Text
+        document.getElementById("q-text").textContent = q.question;
+
+        // Render Options
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        ["A", "B", "C", "D"].forEach(letter => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.disabled = isAnswered;
+
+            let cardClasses = "option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-start gap-3 ";
+            let badgeClasses = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition ";
+            let textClasses = "text-sm sm:text-[15px] leading-snug flex-1 ";
+            let statusIconHTML = "";
+
+            if (!isAnswered) {
+                cardClasses += "bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer";
+                badgeClasses += "bg-slate-100 text-slate-700";
+                textClasses += "text-slate-800 font-medium";
+            } else {
+                if (letter === q.answer) {
+                    // Correct answer highlight (Green)
+                    cardClasses += "bg-emerald-50/90 border-emerald-500 shadow-xs";
+                    badgeClasses += "bg-emerald-600 text-white";
+                    textClasses += "text-emerald-950 font-semibold";
+                    statusIconHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-lg shrink-0 mt-0.5"></i>`;
+                } else if (letter === chosenAnswer && chosenAnswer !== q.answer) {
+                    // User's wrong choice highlight (Red)
+                    cardClasses += "bg-rose-50/90 border-rose-500";
+                    badgeClasses += "bg-rose-600 text-white";
+                    textClasses += "text-rose-950 font-semibold";
+                    statusIconHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 text-lg shrink-0 mt-0.5"></i>`;
+                } else {
+                    // Other unselected wrong options
+                    cardClasses += "bg-slate-50/60 border-slate-200/70 opacity-65";
+                    badgeClasses += "bg-slate-200/70 text-slate-500";
+                    textClasses += "text-slate-600";
+                }
+            }
+
+            btn.className = cardClasses;
+            btn.innerHTML = `
+                <span class="${badgeClasses}">${letter}</span>
+                <span class="${textClasses}">${q.options[letter]}</span>
+                ${statusIconHTML}
+            `;
+
+            if (!isAnswered) {
+                btn.addEventListener("click", () => handleSelectOption(q.id, letter));
+            }
+
+            optionsContainer.appendChild(btn);
+        });
+
+        // Render Explanation Box
+        const expBox = document.getElementById("explanation-box");
+        const expIcon = document.getElementById("exp-icon");
+        const expStatusTitle = document.getElementById("exp-status-title");
+        const expCorrectTag = document.getElementById("exp-correct-tag");
+        const expContent = document.getElementById("exp-content");
+
+        if (isAnswered) {
+            const isCorrect = chosenAnswer === q.answer;
+            expBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+
+            if (isCorrect) {
+                expBox.classList.add("bg-emerald-50/80", "border-emerald-200");
+                expIcon.className = "w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 text-base mt-0.5";
+                expIcon.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                expStatusTitle.className = "text-sm font-bold text-emerald-800";
+                expStatusTitle.textContent = "Chính xác! Bạn đã chọn đúng";
+                expCorrectTag.className = "text-xs font-bold px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white";
+                expCorrectTag.textContent = `Đáp án đúng: ${q.answer}`;
+            } else {
+                expBox.classList.add("bg-rose-50/80", "border-rose-200");
+                expIcon.className = "w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 text-base mt-0.5";
+                expIcon.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+                expStatusTitle.className = "text-sm font-bold text-rose-800";
+                expStatusTitle.textContent = `Chưa chính xác! Bạn đã chọn ${chosenAnswer}`;
+                expCorrectTag.className = "text-xs font-bold px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white";
+                expCorrectTag.textContent = `Đáp án đúng: ${q.answer}`;
+            }
+
+            // Build thorough explanation combining correct answer content + philosophical rationale
+            const correctOptionText = q.options[q.answer];
+            let detailedText = `<strong>Vì sao chọn ${q.answer}:</strong> Phương án ${q.answer} (<em>"${correctOptionText}"</em>) là đáp án chính xác. ${q.explanation}`;
+            if (!isCorrect) {
+                const wrongOptionText = q.options[chosenAnswer];
+                detailedText += `<br><span class="inline-block mt-1.5 text-rose-700 font-medium"><strong>Lưu ý phương án ${chosenAnswer} bạn chọn:</strong> "${wrongOptionText}" chưa phù hợp với nội dung câu hỏi hoặc khái niệm chuẩn trong giáo trình Triết học Mác - Lênin.</span>`;
+            }
+            expContent.innerHTML = detailedText;
+        } else {
+            expBox.classList.add("hidden");
+        }
+
+        // Navigation buttons state
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+    }
+
+    function renderDrawerGrid() {
+        const grid = document.getElementById("drawer-grid");
+        grid.innerHTML = "";
+
+        const activeQ = filteredQuestions[currentIndex];
+
+        // Show all questions in the currently selected lesson (or all 315)
+        let drawerList = [...QUESTIONS];
+        if (currentFilterLesson !== "all") {
+            drawerList = drawerList.filter(q => q.lesson === parseInt(currentFilterLesson, 10));
+        }
+
+        drawerList.forEach(q => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const ans = userAnswers[q.id];
+            const isCurrent = activeQ && activeQ.id === q.id;
+
+            let classes = "h-10 rounded-xl text-xs font-bold flex items-center justify-center transition border ";
+            if (ans) {
+                if (ans === q.answer) {
+                    classes += "bg-emerald-500 text-white border-emerald-600 ";
+                } else {
+                    classes += "bg-rose-500 text-white border-rose-600 ";
+                }
+            } else {
+                classes += "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 ";
+            }
+
+            if (isCurrent) {
+                classes += "ring-2 ring-indigo-600 ring-offset-1 ";
+            }
+
+            btn.className = classes;
+            btn.textContent = q.id;
+            btn.addEventListener("click", () => {
+                // Ensure question is visible in filtered list
+                if (onlyWrongMode || searchQuery.trim() !== "") {
+                    onlyWrongMode = false;
+                    searchQuery = "";
+                    document.getElementById("search-input").value = "";
+                    document.getElementById("btn-clear-search").classList.add("hidden");
+                    updateWrongModeBtnUI();
+                    applyFilters(q.id);
+                } else {
+                    const idx = filteredQuestions.findIndex(item => item.id === q.id);
+                    if (idx !== -1) {
+                        currentIndex = idx;
+                        saveProgress();
+                        renderAll();
+                    }
+                }
+                closeDrawer();
+            });
+
+            grid.appendChild(btn);
+        });
+    }
+
+    function renderAll() {
+        updateStats();
+        renderQuestionCard();
+        renderDrawerGrid();
+    }
+
+    // ================= INTERACTIONS & HANDLERS =================
+    function handleSelectOption(questionId, selectedLetter) {
+        if (userAnswers[questionId]) return; // Lock once answered
+        userAnswers[questionId] = selectedLetter;
+        saveProgress();
+        renderAll();
+    }
+
+    function goPrev() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            saveProgress();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    }
+
+    function goNext() {
+        if (currentIndex < filteredQuestions.length - 1) {
+            currentIndex++;
+            saveProgress();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    }
+
+    function openDrawer() {
+        renderDrawerGrid();
+        document.getElementById("question-drawer").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+        document.getElementById("question-drawer").classList.add("hidden");
+        document.body.style.overflow = "";
+    }
+
+    function updateWrongModeBtnUI() {
+        const btn = document.getElementById("btn-retry-wrong");
+        if (onlyWrongMode) {
+            btn.classList.remove("bg-amber-50", "text-amber-700", "border-amber-200");
+            btn.classList.add("bg-amber-500", "text-white", "border-amber-600");
+        } else {
+            btn.classList.add("bg-amber-50", "text-amber-700", "border-amber-200");
+            btn.classList.remove("bg-amber-500", "text-white", "border-amber-600");
+        }
+    }
+
+    // ================= EVENT LISTENERS =================
+    document.addEventListener("DOMContentLoaded", () => {
+        loadProgress();
+        renderAll();
+
+        // Lesson Tabs
+        document.querySelectorAll(".lesson-tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".lesson-tab").forEach(t => {
+                    t.classList.remove("bg-indigo-600", "text-white", "shadow-xs");
+                    t.classList.add("bg-slate-100", "text-slate-600");
+                });
+                tab.classList.remove("bg-slate-100", "text-slate-600");
+                tab.classList.add("bg-indigo-600", "text-white", "shadow-xs");
+
+                currentFilterLesson = tab.dataset.lesson;
+                applyFilters();
+            });
+        });
+
+        // Search Input
+        const searchInput = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("btn-clear-search");
+
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            if (searchQuery.trim() !== "") {
+                clearSearchBtn.classList.remove("hidden");
+            } else {
+                clearSearchBtn.classList.add("hidden");
+            }
+            applyFilters();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            searchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            applyFilters();
+        });
+
+        // Shuffle Button
+        const btnShuffle = document.getElementById("btn-shuffle");
+        btnShuffle.addEventListener("click", () => {
+            isShuffled = !isShuffled;
+            if (isShuffled) {
+                btnShuffle.classList.remove("bg-slate-100", "text-slate-600");
+                btnShuffle.classList.add("bg-indigo-600", "text-white");
+            } else {
+                btnShuffle.classList.add("bg-slate-100", "text-slate-600");
+                btnShuffle.classList.remove("bg-indigo-600", "text-white");
+            }
+            applyFilters();
+        });
+
+        // Retry Wrong Mode Button
+        document.getElementById("btn-retry-wrong").addEventListener("click", () => {
+            onlyWrongMode = !onlyWrongMode;
+            updateWrongModeBtnUI();
+            applyFilters();
+        });
+
+        // Reset Filters from Empty State
+        document.getElementById("btn-reset-filters").addEventListener("click", () => {
+            currentFilterLesson = "all";
+            searchQuery = "";
+            onlyWrongMode = false;
+            isShuffled = false;
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            updateWrongModeBtnUI();
+            btnShuffle.classList.add("bg-slate-100", "text-slate-600");
+            btnShuffle.classList.remove("bg-indigo-600", "text-white");
+
+            document.querySelectorAll(".lesson-tab").forEach(t => {
+                t.classList.remove("bg-indigo-600", "text-white", "shadow-xs");
+                t.classList.add("bg-slate-100", "text-slate-600");
+                if (t.dataset.lesson === "all") {
+                    t.classList.remove("bg-slate-100", "text-slate-600");
+                    t.classList.add("bg-indigo-600", "text-white", "shadow-xs");
+                }
+            });
+            applyFilters();
+        });
+
+        // Prev & Next Navigation
+        document.getElementById("btn-prev").addEventListener("click", goPrev);
+        document.getElementById("btn-next").addEventListener("click", goNext);
+
+        // Keyboard Arrow Support
+        document.addEventListener("keydown", (e) => {
+            if (document.activeElement === searchInput) return;
+            if (e.key === "ArrowLeft") goPrev();
+            if (e.key === "ArrowRight") goNext();
+        });
+
+        // Mobile Touch Swipe Support on Quiz Container
+        let touchStartX = 0;
+        let touchStartY = 0;
+        const quizContainer = document.getElementById("quiz-container");
+
+        quizContainer.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        quizContainer.addEventListener("touchend", (e) => {
+            const diffX = e.changedTouches[0].screenX - touchStartX;
+            const diffY = e.changedTouches[0].screenY - touchStartY;
+            // Only trigger horizontal swipe if horizontal movement dominates vertical scroll
+            if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+                if (diffX > 0) goPrev();
+                else goNext();
+            }
+        }, { passive: true });
+
+        // Drawer Open / Close
+        document.getElementById("btn-open-drawer").addEventListener("click", openDrawer);
+        document.getElementById("btn-open-drawer-bottom").addEventListener("click", openDrawer);
+        document.getElementById("btn-close-drawer").addEventListener("click", closeDrawer);
+        document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+
+        // Reset Progress Confirmation Modal
+        const confirmModal = document.getElementById("confirm-modal");
+        document.getElementById("btn-reset-progress").addEventListener("click", () => {
+            confirmModal.classList.remove("hidden");
+        });
+        document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+            confirmModal.classList.add("hidden");
+        });
+        document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+            userAnswers = {};
+            localStorage.removeItem(STORAGE_KEY);
+            confirmModal.classList.add("hidden");
+            if (onlyWrongMode) {
+                onlyWrongMode = false;
+                updateWrongModeBtnUI();
+                applyFilters();
+            } else {
+                renderAll();
+            }
+            closeDrawer();
+        });
+    });
+    </script>
+</body>
+</html>
